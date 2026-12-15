@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#57068C">
+<title>Qilin Wellbeing</title>
+<meta name="claude:search" content="A phone-style wellbeing app prototype for university students, with a personal calm-space photo board: a daily mood check-in, a library of short self-care experiments (breathing, grounding, journaling prompts, kindness bingo, themed word searches, illustrated beginner yoga poses, coloring pages of world landmarks, focus timers, sleep tips) and a private journal with a mood chart. Styled in deep violet with Poppins headings, like a digital activity workbook or self-care journal app. Includes a support page with campus health and urgent help contacts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--v:#57068C;--vd:#3d0463;--vl:#7a2ead;--vt:light-dark(#f3e9fa,#2e1a3d);--vx:light-dark(#57068C,#d4aef0);--gold:#f2b630;--bg:light-dark(#faf9fb,#141016);--card:light-dark(#fff,#1f1924);--ink:light-dark(#1a1a1a,#f1ecf4);--mute:light-dark(#6b6b6b,#a9a0b0);--line:light-dark(#ece8ef,#2f2735);--outer:light-dark(#e5e1e8,#0b080d);--sh:0 2px 10px rgba(87,6,140,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--outer);color:var(--ink);font:15px/1.5 Inter,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;display:flex;justify-content:center;min-height:100vh;padding:20px 0;overflow-x:clip}
+h1,h2,h3,button,.ttl{font-family:Poppins,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+button{font:inherit;font-family:Poppins,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--v)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#ph{width:390px;height:844px;background:var(--bg);border-radius:40px;border:8px solid #111;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:500px){body{padding:0}#ph{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+#hd{background:var(--v);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;font:800 18px Poppins,"PingFang SC",sans-serif;flex:1;min-width:0}
+.brand>span:last-child{min-width:0}
+.brand small{display:block;font:500 11px Inter,"PingFang SC",sans-serif;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{width:30px;height:30px;border-radius:8px;background:#fff;display:grid;place-items:center;flex:none}
+#av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.6);color:#fff;font-weight:700;font-size:13px}
+#scr{flex:1;overflow-y:auto;padding:16px 18px 96px;scrollbar-width:none}
+#scr::-webkit-scrollbar{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font:600 10.5px Inter,sans-serif;min-height:44px}
+#nav button[aria-current=page]{color:var(--vx)}
+:root[data-theme=dark] #nav button[aria-current=page]{color:#c99ae8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #nav button[aria-current=page]{color:#c99ae8}}
+#nav svg{width:22px;height:22px}
+.lang{font:700 12px Poppins,"PingFang SC",sans-serif;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;min-height:34px;min-width:52px}
+.hr{display:flex;gap:8px;align-items:center;flex:none}
+#onb .lang{position:absolute;top:calc(16px + env(safe-area-inset-top));right:18px}
+</style>
+<div id="ph">
+<header id="hd">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 27c0-8 0-12-7-17 6-1 10 3 7 17z" fill="#57068C"/><path d="M16 27c0-7 1-11 8-15-1 7-4 11-8 15z" fill="#f2b630"/><circle cx="16" cy="27" r="2" fill="#57068C"/></svg></span><span><span data-i="brand">Qilin Wellbeing</span><small data-i="brandSub">NYU Shanghai · Student Health Center</small></span></div>
+  <div class="hr"><button class="lang" data-a="lang" lang="zh">中文</button><button id="av" data-a="you" aria-label="Your profile">?</button></div>
+</header>
+<main id="scr" aria-live="polite"></main>
+<nav id="nav" aria-label="Main">
+  <button data-a="tab" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="nToday">Today</span></button>
+  <button data-a="tab" data-v="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i="nExp">Experiments</span></button>
+  <button data-a="tab" data-v="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h12a2 2 0 012 2v16H7a2 2 0 01-2-2z"/><path d="M5 17a2 2 0 012-2h12M9 7h6"/></svg><span data-i="nJournal">Journal</span></button>
+  <button data-a="tab" data-v="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span data-i="nSupport">Support</span></button>
+</nav>
+
+<style>
+#onb{position:absolute;inset:0;background:var(--v);color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 30px;text-align:center;overflow-y:auto}
+#onb[hidden]{display:none}
+#onb .hero{width:150px;height:150px;margin-bottom:10px}
+#onb .kick{font:700 11px Poppins,sans-serif;letter-spacing:.06em;opacity:.85}
+#onb h1{font-size:34px;line-height:1.05;margin:6px 0 10px}
+#onb p{font-size:14px;opacity:.92;max-width:300px}
+#onb form{width:100%;max-width:310px;text-align:left;margin-top:22px;display:grid;gap:12px}
+#onb label{font:600 13px Inter,sans-serif}
+#onb input[type=text]{margin-top:5px;border-color:transparent;color:#1a1a1a;background:#fff}
+#onb .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:12.5px;line-height:1.45}
+#onb .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--gold)}
+#onb .go{background:#fff;color:#57068C;border-radius:14px;padding:13px;font-weight:700;font-size:15px;min-height:48px}
+#onb .err{color:#ffd98a;font-size:12px;min-height:16px}
+#onb .fine{font-size:11px;opacity:.7;margin-top:18px;max-width:300px}
+</style>
+<section id="onb" hidden>
+  <button class="lang" data-a="lang" lang="zh">中文</button>
+  <svg class="hero" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74" fill="#6b1fa0"/><circle cx="80" cy="80" r="52" fill="#7a2ead"/><path d="M80 128c0-30 0-46-28-64 24-4 40 12 28 64z" fill="#fff"/><path d="M80 128c0-26 4-42 32-58-4 28-16 44-32 58z" fill="#f2b630"/><circle cx="80" cy="128" r="6" fill="#fff"/><circle cx="40" cy="44" r="4" fill="#f2b630"/><circle cx="124" cy="38" r="3" fill="#fff"/><circle cx="128" cy="118" r="5" fill="#f2b630" opacity=".7"/></svg>
+  <div class="kick" data-i="kick">NYU Shanghai Student Health Center</div>
+  <h1 data-i="brand">Qilin Wellbeing</h1>
+  <p data-i="tagline">Small experiments for calmer, kinder, better-rested days — and a private journal to notice what helps.</p>
+  <form id="of">
+    <label><span data-i="askName">What should we call you?</span><input type="text" id="oname" autocomplete="given-name" placeholder="e.g. Alex" maxlength="30"></label>
+    <label class="chk"><input type="checkbox" id="ook"><span data-i="consent">I understand this app supports everyday wellbeing and is not an emergency or counseling service.</span></label>
+    <div class="err" id="oerr"></div>
+    <button class="go" type="submit" data-i="getStarted">Get started</button>
+  </form>
+  <p class="fine" data-i="fine">Prototype only — no accounts; everything you write stays on this device. Not an official NYU service.</p>
+</section>
+
+<style>
+.hi h2{font-size:23px;line-height:1.15}
+.hi h2,.hi p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi p{color:var(--mute);font-size:13px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px;margin-top:12px}
+.card h3{font-size:15px}
+.moods{display:flex;justify-content:space-between;gap:4px;margin-top:12px}
+.moods button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px Inter,sans-serif;color:var(--mute);padding:6px 0;border-radius:12px;min-height:44px}
+.moods button svg{width:42px;height:42px;transition:transform .15s}
+.moods button[aria-pressed=true]{background:var(--vt);color:var(--vx)}
+.moods button[aria-pressed=true] svg{transform:scale(1.1)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.nudge{background:var(--vt);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px}
+.nudge button{color:var(--vx);font-weight:700;text-decoration:underline;font-size:13px}
+.feat{background:var(--v);color:#fff;border-radius:18px;padding:16px;margin-top:12px;position:relative;overflow:hidden}
+.feat::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(242,182,48,.22)}
+.feat .k{font:700 11px Poppins,sans-serif;color:var(--gold)}
+.feat h3{font-size:21px;line-height:1.15;margin:4px 0 6px;position:relative}
+.feat p{font-size:13.5px;opacity:.92;position:relative}
+.feat .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;position:relative}
+.btn{background:var(--v);color:#fff;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;min-height:44px}
+.btn.w{background:#fff;color:#57068C}
+.btn.o{background:transparent;color:var(--vx);border:1.5px solid var(--vx)}
+.btn.blk{width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stats span{white-space:nowrap}
+.stats b{display:block;font:800 24px Poppins,sans-serif;color:var(--vx)}
+.stats span{font-size:11px;color:var(--mute)}
+.sec{font:700 15px Poppins,"PingFang SC",sans-serif;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec button{font:600 12px Inter,sans-serif;color:var(--vx)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center}
+.quick i{grid-row:span 2;margin:0!important}
+.quick b,.quick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.quick b{font:700 13px/1.25 Poppins,sans-serif}
+.quick span{font:500 11px Inter,sans-serif;color:var(--mute)}
+.sos{display:flex;gap:12px;align-items:center;background:var(--vt);border-radius:14px;padding:12px;margin-top:12px;width:100%;text-align:left}
+.sos b{font:700 14px Poppins,sans-serif;display:block}
+.sos span{font:500 12px Inter,sans-serif;color:var(--mute)}
+.dot{width:40px;height:40px;border-radius:12px;background:var(--v);display:grid;place-items:center;flex:none;color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:12px -18px 4px;padding-inline:18px;scrollbar-width:none}
+.chips button{flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:8px 14px 8px 11px;border-radius:20px;font:600 12.5px Inter,sans-serif;background:var(--card);border:1.5px solid var(--line);color:var(--mute);min-height:38px}
+.chips svg{width:16px;height:16px;flex:none}
+.ic svg{width:24px;height:24px}
+.quick i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;margin-bottom:8px}
+.quick i svg{width:18px;height:18px}
+.chips button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.act{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:12px;margin-bottom:8px;align-items:center}
+.act>div{flex:1}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;font:800 16px Poppins,sans-serif;color:#fff}
+.act h3,.act p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act h3{font-size:14.5px;line-height:1.3}
+.act p{font:400 12.5px/1.4 Inter,"PingFang SC",sans-serif;color:var(--mute);margin-top:2px}
+.meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font:600 10.5px Inter,sans-serif;padding:3px 9px;border-radius:8px;background:var(--vt);color:var(--vx)}
+:root[data-theme=dark] .tag{color:#d9b8f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#d9b8f0}}
+.tag.d{background:var(--gold);color:#3a2700}
+.lede{font-size:13px;color:var(--mute);margin-top:2px}
+</style>
+
+<style>
+.hero2{background:var(--v);color:#fff;border-radius:18px;padding:12px 16px 16px;margin-bottom:12px}
+.back{color:#fff;font:600 14px Inter,sans-serif;display:flex;gap:4px;align-items:center;min-height:32px;margin-bottom:4px}
+.hero2 h2{font-size:22px;line-height:1.15;margin:6px 0 4px}
+.hero2 p{font-size:13.5px;opacity:.92}
+.hero2 .tag{background:rgba(255,255,255,.18);color:#fff}
+.why{font-size:13px;background:var(--vt);border-radius:12px;padding:9px 12px;margin-bottom:12px}
+.why b{color:var(--vx)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.step .n{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--v);color:#fff;font:700 12px Poppins,sans-serif;margin-right:8px}
+.step h4{font:700 14px/1.3 Poppins,"PingFang SC",sans-serif;display:flex;align-items:center}
+.step p{font-size:13px;color:var(--mute);margin:4px 0 0 32px}
+.step textarea{margin-top:8px;min-height:44px;height:44px;padding:10px 12px;resize:none;overflow:hidden}
+.step .btn{margin:8px 0 0 32px;padding:6px 12px;font-size:12.5px;min-height:34px}
+.orbw{display:grid;place-items:center;height:250px;position:relative}
+#orb{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9b5bc9,var(--v));transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px var(--vt)}
+.orbt{position:absolute;text-align:center;color:#fff;pointer-events:none}
+.orbt b{font:700 18px Poppins,sans-serif;display:block}
+.orbt span{font:800 30px Poppins,sans-serif}
+.cyc{text-align:center;font-size:12.5px;color:var(--mute);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid button{aspect-ratio:1;background:var(--card);border:1.5px solid var(--line);border-radius:14px;font:600 11.5px/1.3 Inter,sans-serif;padding:8px;color:var(--ink)}
+.grid button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.bingo{text-align:center;font:800 18px Poppins,sans-serif;color:var(--vx);margin:12px 0 0;min-height:26px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{padding:9px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font:600 13px Inter,sans-serif;min-height:40px}
+.picks button[aria-pressed=true]{background:var(--v);color:#fff;border-color:var(--v)}
+.cl button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font:500 14px Inter,"PingFang SC",sans-serif;min-height:44px}
+.box{width:22px;height:22px;border-radius:7px;border:2px solid var(--vx);flex:none;display:grid;place-items:center}
+.cl button[aria-pressed=true] .box{background:var(--v)}
+.cl button[aria-pressed=true] .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cl button[aria-pressed=true] span:last-child{text-decoration:line-through;color:var(--mute)}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.lc h4{font:700 14.5px Poppins,"PingFang SC",sans-serif;margin-bottom:3px}
+.lc p{font-size:13.5px}
+.lc svg{width:100%;height:auto;margin-top:10px}
+#cv{width:100%;aspect-ratio:1;background:#fff;border-radius:18px;border:1px solid var(--line);touch-action:none;display:block}
+.pal{display:flex;gap:10px;margin:12px 0;align-items:center}
+.pal button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}
+.pal button[aria-pressed=true]{border-color:var(--ink)}
+.pal .btn{width:auto;height:auto;margin-left:auto;padding:8px 14px;font-size:12.5px;border-radius:10px}
+.foot{margin-top:16px;display:grid;gap:8px}
+.ys{width:100%;height:auto;display:block}
+.ys .yb,.ys .yf,.ys .yt{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ys .yb{stroke:light-dark(#c3aed6,#6b4f85)}.ys .yf,.ys .yt{stroke:var(--vx)}.ys .yh{fill:var(--vx)}
+.ys .ym{stroke:var(--gold);stroke-linecap:round}.ys .yw{stroke:var(--line)}
+.yg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yg button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px 10px;text-align:left}
+.yg b{display:block;font:700 13.5px Poppins,"PingFang SC",sans-serif;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yg span{font:500 11px Inter,"PingFang SC",sans-serif;color:var(--mute)}
+.yd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 16px;text-align:center;margin-bottom:10px}
+.yd h3{font-size:20px;margin-top:4px}.yd p{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.yd .tag{display:inline-block;margin-bottom:10px}.yd .btn{display:block;margin:0 auto}
+.btn:disabled{opacity:.4;cursor:default}
+.phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pht{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;padding:0;background:var(--card)}
+.pht img{width:100%;height:100%;object-fit:cover;display:block}
+.pht span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font:600 11px Inter,"PingFang SC",sans-serif;padding:3px 8px;border-radius:8px}
+.pht.e{border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute)}
+.pht.e b{font:600 30px/1 Poppins,sans-serif;color:var(--vx)}
+.pht.e span{position:static;background:none;color:var(--mute);font-size:12.5px;padding:0}
+#pv{position:absolute;inset:0;z-index:35;background:#000;animation:pvin .4s ease}
+@keyframes pvin{from{opacity:0}}
+.pvg{display:grid;height:100%;gap:2px;grid-template-columns:1fr 1fr}
+.pvg.n1,.pvg.n2,.pvg.n3{grid-template-columns:1fr}
+.pvg.n5 img:first-child{grid-column:span 2}
+.pvg img{width:100%;height:100%;min-height:0;object-fit:cover;display:block;cursor:pointer}
+#pv .one{width:100%;height:100%;object-fit:contain;cursor:pointer;animation:pvin .4s ease}
+.pvx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:400 26px/1 Inter,sans-serif}
+.vid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:16/9;background:var(--vd);color:#fff;border-radius:16px;text-decoration:none;text-align:center;padding:16px}
+.vid .vp{width:60px;height:60px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin-bottom:6px;padding-left:3px}
+.vid b{font:700 15px Poppins,sans-serif}
+.vid span:last-child{font:500 12px Inter,sans-serif;opacity:.8}
+.vbtn{display:grid;place-items:center;text-decoration:none;margin-top:10px;background:var(--gold);color:#3a2700}
+.lnk{color:var(--vx);font:600 13px Inter,"PingFang SC",sans-serif;text-decoration:underline;padding:0}
+.wg{display:grid;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+.wg div{aspect-ratio:1;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;font:700 17px Poppins,"PingFang SC",sans-serif;cursor:pointer}
+.wg .f{background:var(--vt);color:var(--vx);border-color:transparent}
+.wg .s{background:var(--gold);color:#3a2700;border-color:var(--gold)}
+.wg.sm div{font-size:14px;border-radius:6px}
+.pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pz button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:76px}
+.pz b{font:700 13.5px/1.25 Poppins,"PingFang SC",sans-serif}
+.pz span{font:500 11.5px Inter,"PingFang SC",sans-serif;color:var(--mute)}
+.pz i{display:block;height:5px;border-radius:3px;background:var(--vt);margin-top:auto;overflow:hidden}
+.pz u{display:block;height:100%;background:var(--v)}
+.pz .dn{border-color:var(--vx)}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wl span{padding:5px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);font:600 12.5px Inter,"PingFang SC",sans-serif}
+.wl .ok{background:var(--v);color:#fff;border-color:var(--v);text-decoration:line-through}
+.cs{width:100%;height:auto;display:block;background:#fff;border-radius:18px;border:1px solid var(--line);stroke:#3a2a4a;stroke-width:1.6;stroke-linejoin:round;touch-action:manipulation}
+.cs [data-a]{cursor:pointer}
+.pal{flex-wrap:wrap}
+.pal.big{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+.pal.big button{width:100%;height:auto;aspect-ratio:1;border:2px solid var(--line);border-radius:50%}
+.pal.big button[aria-pressed=true]{border:4px solid var(--ink);transform:scale(1.08)}
+.sitesh{font:700 14px Poppins,"PingFang SC",sans-serif;margin:16px 0 8px}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sites button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;text-align:left}
+.sites .cs{border-radius:10px;pointer-events:none}
+.sites b{display:block;font:700 13.5px Poppins,"PingFang SC",sans-serif;margin-top:6px}
+.sites span{font:500 11px Inter,"PingFang SC",sans-serif;color:var(--mute)}
+.colhd{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.colhd .btn{padding:8px 12px;font-size:12.5px;flex:none}
+.colhd b{display:block;font:700 15px Poppins,"PingFang SC",sans-serif}
+.colhd span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.colhd>span{flex:1}
+.ring{--p:0;width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--v) calc(var(--p)*1%),var(--vt) 0);display:grid;place-items:center}
+.ring>div{width:184px;height:184px;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center}
+.ring b{font:800 40px Poppins,sans-serif;color:var(--vx);font-variant-numeric:tabular-nums}
+.ring span{font:600 12.5px Inter,sans-serif;color:var(--mute);max-width:150px}
+.frow{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.vent{min-height:240px;resize:vertical;transition:opacity .8s,transform .8s}
+.vent.go{opacity:0;transform:translateY(-24px) scale(.96)}
+.donep{text-align:center;font-size:12px;color:var(--mute)}
+</style>
+
+<style>
+.chart{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:14px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.chart i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--v)}
+.chart i.e{background:var(--line);height:4px}
+.cx{display:flex;gap:5px;margin-top:5px}
+.cx span{flex:1;text-align:center;font-size:10px;color:var(--mute)}
+.ent{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.ent .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ent h4{font:700 14px Poppins,sans-serif}
+.ent time{font-size:11.5px;color:var(--mute)}
+.ent dl{margin-top:8px}
+.ent dt{font-size:11.5px;color:var(--mute);margin-top:6px}
+.ent dd{font-size:13.5px;white-space:pre-wrap}
+.del{font:600 11.5px Inter,sans-serif;color:#c0392b;min-height:32px;padding:0 6px}
+.empty{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px}
+.sup{border-radius:16px;padding:14px;margin-top:10px;background:var(--card);border:1px solid var(--line)}
+.sup.u{background:#8c1d2c;color:#fff;border:0}
+.sup h3{font-size:15.5px;margin-bottom:2px}
+.sup p{font-size:13px}
+.sup.u p{opacity:.92}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.sup.u .ln{border-color:rgba(255,255,255,.25)}
+.ln:first-of-type{border-top:0}
+.ln b{font:600 13.5px Inter,sans-serif;display:block}
+.ln small{font-size:11.5px;opacity:.75}
+.ln a{font:700 13.5px Poppins,sans-serif;color:inherit;white-space:nowrap;text-decoration:none;background:rgba(127,127,127,.14);padding:7px 11px;border-radius:10px}
+.ln b,.ln small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src{font-size:11px;color:var(--mute);margin-top:14px}
+.src a{color:var(--vx)}
+#sh{position:absolute;inset:0;background:rgba(20,10,30,.45);z-index:15;display:flex;align-items:flex-end}
+#sh[hidden]{display:none}
+#sh>div{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+#sh h3{font-size:18px}
+#sh label{display:block;font:600 13px Inter,sans-serif;margin:14px 0 6px}
+#toast{position:absolute;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1a1a1a;color:#fff;font:600 13px Inter,sans-serif;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>
+#spl{position:absolute;inset:0;z-index:40;background:var(--v);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .6s ease;cursor:pointer}
+#spl.out{opacity:0;pointer-events:none}
+#spl svg{width:220px;height:220px}
+#spl h1{font:700 32px/1.15 Poppins,"PingFang SC",sans-serif;text-align:center;padding:0 24px;animation:up .8s 1.7s ease-out both}
+#spl p{font:500 13px Inter,"PingFang SC",sans-serif;opacity:.8;animation:up .8s 2s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.s-can{transform-origin:70px 62px;animation:can 2.6s ease-in-out both}
+@keyframes can{0%{opacity:0;transform:translate(-24px,-8px)}18%{opacity:1;transform:none}34%,72%{transform:rotate(36deg)}88%{opacity:1;transform:none}100%{opacity:0;transform:translate(-10px,-6px)}}
+.s-drop{animation:drop .6s linear 3 both}
+.s-drop{animation-delay:.75s}.s-drop:nth-of-type(2){animation-delay:.9s}.s-drop:nth-of-type(3){animation-delay:1.05s}.s-drop:nth-of-type(4){animation-delay:1.2s}
+.s-drops circle{opacity:0}
+@keyframes drop{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(30px)}}
+.s-stem{stroke-dasharray:46;animation:grow .7s .9s ease-out both}
+@keyframes grow{from{stroke-dashoffset:46}}
+.s-leaf{transform-origin:110px 122px;animation:leaf .7s 1.35s cubic-bezier(.3,1.6,.5,1) both}
+.s-leaf.r{animation-delay:1.55s}
+@keyframes leaf{from{transform:scale(0)}}
+.s-glow{animation:glow 3s ease-in-out both}
+@keyframes glow{from{opacity:0;transform:scale(.8)}}
+.s-glow{transform-origin:110px 120px}
+</style>
+<template id="splT"><div id="spl" role="status">
+  <svg viewBox="0 0 220 220" aria-hidden="true">
+    <circle class="s-glow" cx="110" cy="120" r="78" fill="#6b1fa0"/>
+    <ellipse cx="110" cy="166" rx="40" ry="9" fill="#4a0578"/>
+    <path class="s-stem" d="M110 166V122" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path class="s-leaf" d="M110 124c0-14-6-26-26-32 2 18 10 30 26 32z" fill="#fff"/>
+    <path class="s-leaf r" d="M110 126c2-12 8-24 28-28-2 16-12 26-28 28z" fill="#f2b630"/>
+    <g transform="translate(16,14)"><g class="s-can"><path d="M40 52h36v26a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6z" fill="#f2b630"/><path d="M76 60l22-10 3 5-22 12z" fill="#f2b630"/><path d="M42 54c-12 0-12 24 0 24" stroke="#f2b630" stroke-width="5" fill="none"/><rect x="38" y="48" width="40" height="7" rx="3" fill="#ffd36e"/></g></g>
+    <g class="s-drops"><circle class="s-drop" cx="114" cy="88" r="3.4" fill="#bfe3ff"/><circle class="s-drop" cx="119" cy="91" r="3" fill="#bfe3ff"/><circle class="s-drop" cx="111" cy="92" r="2.8" fill="#bfe3ff"/><circle class="s-drop" cx="117" cy="87" r="3.2" fill="#bfe3ff"/></g>
+  </svg>
+  <h1></h1>
+  <p></p>
+</div></template>
+<div id="sh" hidden role="dialog" aria-modal="true" aria-label="Your profile"><div id="shc"></div></div>
+<div id="toast" role="status"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const KEY='qilinWellbeing.v1';
+const fresh=()=>({name:'',lang:'en',moods:{},done:[],journal:[],grids:{},checks:{}});
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- interface text ---------- */
+const T={
+en:{brand:'Qilin Wellbeing',brandSub:'NYU Shanghai · Student Health Center',nToday:'Today',nExp:'Experiments',nJournal:'Journal',nSupport:'Support',
+kick:'NYU Shanghai Student Health Center',tagline:'Small experiments for calmer days.',
+askName:'What should we call you?',namePh:'e.g. Alex',consent:'I understand this isn’t an emergency or counseling service.',
+getStarted:'Get started',fine:'Prototype — data stays on this device. Not an official NYU service.',
+errName:'Please add a name (a nickname is fine).',errOk:'Please confirm before continuing.',
+greet:(g,n)=>`${g}, ${n}`,gm:'Good morning',ga:'Good afternoon',ge:'Good evening',
+moodQ:'How are you feeling today?',moods:['Rough','Low','Okay','Good','Great'],
+moodHint:'Tap once a day to build your mood chart.',
+moodLow:'Rough days happen. Try a calm experiment, or talk to someone.',
+seeSupport:'See support options',logged:m=>`Logged: ${m}. Change it any time today.`,
+featK:'Today’s experiment',start:'Start',min:n=>`${n} min`,
+sDone:'experiments done',sStreak:'day streak',sEntries:'journal entries',quick:'Quick calm',seeAll:'See all',
+sosT:'Need to talk to someone?',sosS:'Counseling and 24/7 support',
+expT:'Experiments',expS:'Try one. Keep what works.',all:'All',tried:'Tried',
+cats:{calm:'Calm',reflect:'Reflect',connect:'Connect',move:'Move',rest:'Rest',play:'Play',create:'Create',grow:'Grow',learn:'Learn'},
+back:'← Back',why:'Why?',ready:'Ready?',rounds4:'4 rounds · about 1 min each',startB:'Start breathing',stop:'Stop',paused:'Paused',
+well:'Well done',again:'Go again',roundsN:n=>`${n} of 4 rounds`,phases:['Breathe in','Hold','Breathe out','Hold'],tBreath:'Logged — nice breathing',
+jot:'Optional',startS:n=>`Start ${n}s`,secs:n=>`${n}s`,doneTick:'Done ✓',
+choose3:'Choose up to three',small:'How will you live one this week?',smallQ:'How I’ll live it this week',myValues:'My top values',
+bingo:'Bingo! Nice work.',clearTicks:'Clear ticks',color:'Color',clear:'Clear',saveJ:'Save to journal',triedThis:'I tried this',
+triedN:n=>`You’ve tried this ${n}×`,notesLocal:'Saved only on this device.',
+jT:'Your journal',jS:'Private to this device.',chartT:'Mood · last 14 days',chartHint:'Taller bars, better days. Spot the patterns.',
+chartEmpty:'Check in on Today to start your chart.',entries:'Entries',del:'Delete',delSure:'Tap again to delete',
+emptyJ:'Nothing yet. Reflect experiments save here.',tryG:'Try Three good things',
+supT:'Support',supS:'Reach out early — not just in a crisis.',
+urgT:'In danger or need urgent help?',urgP:'At immediate risk? Call now.',
+cs:'Campus Safety',cs24:'24/7 emergencies',amb:'Ambulance',police:'Police',mc:'Mainland China',
+weT:'Wellness Exchange · 24/7',weP:'Confidential support line — for you or a friend.',
+fromCN:'From China',intl:'International',chat:'Chat',chatApp:'NYU Wellness Exchange app',
+shcT:'Student Health Center',shcP:'Counseling and coaching are free and confidential.',
+appt:'Appointments',apptS:'Doctor or counseling',email:'Email',ah:'After hours',ahS:'Call Campus Safety for the RA on duty',
+src:'Source:',srcTail:'. Not monitored by staff.',
+hi:n=>`Hi, ${n}`,summary:(a,b,c)=>`${a} experiment${a===1?'':'s'} · ${b} journal entr${b===1?'y':'ies'} · ${c} check-in${c===1?'':'s'}`,yourName:'Your name',saveName:'Save name',
+wipe:'Delete all my data',wipeSure:'Tap again — this can’t be undone',close:'Close',stored:'Stored only in this browser.',
+tCheck:'Check-in saved',tTried:'Nice — logged as tried',tWrite:'Write a line or two first',tSaved:'Saved to your journal',tThree:'Three is the limit — untick one',
+tBingo:'Bingo!',tDel:'Entry deleted',tName:'Name updated',
+curve:['Best focus','Bored','Overwhelmed','Pressure →'],aMood:'Mood',aFilter:'Filter',aProfile:'Your profile',aDraw:'Drawing area',aChart:'Mood over the last 14 days',
+langBtn:'中文',ySafe:'Move gently. Skip anything that hurts.',allPoses:'← All poses',ySides:'Both sides',yPrev:'← Previous',yNext:'Next →',bkT:'Backup',bkCopy:'Copy backup code',bkHint:'Keep it in Notes or a chat with yourself. Photos not included.',bkPaste:'Paste a backup code to restore',bkDo:'Restore',tCopied:'Copied',tCopyManual:'Select the code and copy it',tRestored:'Restored',tBadCode:'That code didn’t work',jCopy:'Copy journal as text',inWecom:'Using WeCom? Back up from your profile.',phHint:'Places, things and people that calm you.',phAdd:'Add photo',phView:'View full screen',phLocal:'Photos stay on this device.',phReplace:'Replace photo',phRemove:'Remove photo',phTags:['Place','Thing','Person'],phTagQ:'What is it?',tPhoto:'Photo added',tPhotoErr:'Couldn’t read that photo',vWatch:'Watch on YouTube ↗',vBy:'Headspace · Andy Puddicombe',vNote:'YouTube needs a VPN in mainland China. In English.',vAlt:'No VPN? Try',welcome:n=>n?`Welcome, ${n}`:'Welcome',welcomeBack:n=>`Welcome back, ${n}`,wsHint:'Drag, or tap first and last letter',wsPick:'Words run across, down or diagonally.',allPz:'← All puzzles',wsDone:'Complete ✓',wsAgain:'Play again',wsNext:'Next puzzle',wsFound:(n,t)=>`${n} of ${t} found`,wsAll:'All found — well done!',tWord:'Found one!',sitesD:'Degree campuses',sitesG:'Global academic sites',allSites:'← All sites',colHint:'Pick a color, tap a shape.',clearPic:'Start over',fStart:'Start',fPause:'Pause',fResume:'Resume',fReset:'Reset',fFocus:'Focus',fBreak:'Break',fBreakT:'Time for a 5-minute break',fStartBreak:'Start break',fBreakDone:'Break over — nice work',tFocus:'Block done — logged',ventBtn:'Let it go',ventPh:'Go on. No one will read this.',tVent:'Gone — nothing was saved.',langLabel:'切换到中文',locale:'en-US'},
+zh:{brand:'麒麟身心健康',brandSub:'上海纽约大学 · 学生健康中心',nToday:'今天',nExp:'小实验',nJournal:'日记',nSupport:'支持',
+kick:'上海纽约大学学生健康中心',tagline:'用小实验，过更平静的每一天。',
+askName:'我们该怎么称呼你？',namePh:'例如：小明',consent:'我了解这不是紧急求助或心理咨询服务。',
+getStarted:'开始',fine:'原型——数据仅存于本设备。非纽约大学官方服务。',
+errName:'请填写一个称呼（昵称也可以）。',errOk:'请先勾选确认。',
+greet:(g,n)=>`${n}，${g}`,gm:'早上好',ga:'下午好',ge:'晚上好',
+moodQ:'今天感觉怎么样？',moods:['很糟','低落','还行','不错','很好'],
+moodHint:'每天点一下，生成心情图表。',
+moodLow:'难熬的日子谁都有。试试平静练习，或找人聊聊。',
+seeSupport:'查看支持渠道',logged:m=>`已记录：${m}。今天可随时修改。`,
+featK:'今日小实验',start:'开始',min:n=>`${n} 分钟`,
+sDone:'已完成实验',sStreak:'连续天数',sEntries:'日记条目',quick:'快速平静',seeAll:'查看全部',
+sosT:'想找人聊聊？',sosS:'心理咨询与 24 小时支持',
+expT:'小实验',expS:'试一个，留下有用的。',all:'全部',tried:'已尝试',
+cats:{calm:'平静',reflect:'反思',connect:'联结',move:'活动',rest:'休息',play:'玩乐',create:'创作',grow:'成长',learn:'了解'},
+back:'← 返回',why:'为什么？',ready:'准备好了吗？',rounds4:'共 4 轮 · 每轮约 1 分钟',startB:'开始呼吸',stop:'停止',paused:'已暂停',
+well:'做得好',again:'再来一次',roundsN:n=>`第 ${n}/4 轮`,phases:['吸气','屏息','呼气','屏息'],tBreath:'已记录——呼吸得很好',
+jot:'可选',startS:n=>`开始 ${n} 秒`,secs:n=>`${n} 秒`,doneTick:'完成 ✓',
+choose3:'最多选三个',small:'本周如何践行其中一个？',smallQ:'本周如何践行',myValues:'我最看重的价值',
+bingo:'连成一线！太棒了。',clearTicks:'清除勾选',color:'颜色',clear:'清空',saveJ:'保存到日记',triedThis:'我试过了',
+triedN:n=>`你已尝试 ${n} 次`,notesLocal:'仅保存在本设备。',
+jT:'我的日记',jS:'仅保存在本设备。',chartT:'心情 · 最近 14 天',chartHint:'柱子越高，那天越好。找找规律。',
+chartEmpty:'在「今天」打卡，开始生成图表。',entries:'条目',del:'删除',delSure:'再点一次删除',
+emptyJ:'还没有内容。反思类实验会保存在这里。',tryG:'试试三件好事',
+supT:'支持',supS:'早点求助，不必等到危机时。',
+urgT:'身处危险或需要紧急帮助？',urgP:'面临紧急危险？请立即拨打。',
+cs:'校园安全',cs24:'24 小时紧急求助',amb:'急救',police:'报警',mc:'中国大陆',
+weT:'Wellness Exchange · 24 小时',weP:'保密支持热线——为自己或朋友。',
+fromCN:'中国境内',intl:'国际',chat:'在线聊天',chatApp:'NYU Wellness Exchange 应用',
+shcT:'学生健康中心',shcP:'心理咨询和健康辅导免费且保密。',
+appt:'预约',apptS:'看医生或心理咨询',email:'邮箱',ah:'非工作时间',ahS:'致电校园安全找值班 RA',
+src:'来源：',srcTail:'。工作人员不会查看。',
+hi:n=>`你好，${n}`,summary:(a,b,c)=>`${a} 个实验 · ${b} 条日记 · ${c} 次打卡`,yourName:'你的称呼',saveName:'保存称呼',
+wipe:'删除我的所有数据',wipeSure:'再点一次——此操作无法撤销',close:'关闭',stored:'仅保存在此浏览器中。',
+tCheck:'已记录心情',tTried:'很好——已记录',tWrite:'先写一两句吧',tSaved:'已保存到日记',tThree:'最多三个——先取消一个',
+tBingo:'连成一线！',tDel:'已删除',tName:'称呼已更新',
+curve:['最佳专注','无聊','不堪重负','压力 →'],aMood:'心情',aFilter:'筛选',aProfile:'个人资料',aDraw:'绘画区域',aChart:'最近 14 天的心情',
+langBtn:'EN',ySafe:'动作要轻柔，感到疼痛就跳过。',allPoses:'← 全部体式',ySides:'两侧都做',yPrev:'← 上一个',yNext:'下一个 →',bkT:'备份',bkCopy:'复制备份码',bkHint:'存到备忘录，或发给自己。不含照片。',bkPaste:'粘贴备份码以恢复',bkDo:'恢复',tCopied:'已复制',tCopyManual:'请选中备份码并复制',tRestored:'已恢复',tBadCode:'备份码无效',jCopy:'复制日记文本',inWecom:'在企业微信中？请在个人资料里备份。',phHint:'让你平静的地方、事物和人。',phAdd:'添加照片',phView:'全屏查看',phLocal:'照片仅保存在本设备。',phReplace:'更换照片',phRemove:'移除照片',phTags:['地方','事物','人'],phTagQ:'这是什么？',tPhoto:'已添加照片',tPhotoErr:'无法读取这张照片',vWatch:'在 YouTube 观看 ↗',vBy:'Headspace · Andy Puddicombe 引导',vNote:'在中国大陆需 VPN 观看。英文语音。',vAlt:'没有 VPN？试试',welcome:n=>n?`欢迎，${n}`:'欢迎',welcomeBack:n=>`欢迎回来，${n}`,wsHint:'滑动，或点首尾两字',wsPick:'词语可横排、竖排或斜排。',allPz:'← 全部谜题',wsDone:'已完成 ✓',wsAgain:'再玩一次',wsNext:'下一个谜题',wsFound:(n,t)=>`已找到 ${n}/${t}`,wsAll:'全部找到了——太棒了！',tWord:'找到一个！',sitesD:'学位校园',sitesG:'全球学术中心',allSites:'← 全部地点',colHint:'选颜色，点形状。',clearPic:'重新开始',fStart:'开始',fPause:'暂停',fResume:'继续',fReset:'重置',fFocus:'专注',fBreak:'休息',fBreakT:'该休息 5 分钟了',fStartBreak:'开始休息',fBreakDone:'休息结束——做得好',tFocus:'时段完成——已记录',ventBtn:'放手',ventPh:'写吧，没人会看到。',tVent:'已清空——什么都没保存。',langLabel:'Switch to English',locale:'zh-CN'}
+};
+const L=k=>T[S.lang][k];
+
+const CC={calm:'#57068C',reflect:'#7a2ead',connect:'#c2577a',move:'#2f7a8c',rest:'#3d4a8c',play:'#d0632b',create:'#b8862a',grow:'#2f7a4f',learn:'#5a5a6e'};
+const MC=['#8c6aa8','#9b7fb8','#b59ccc','#7a2ead','#57068C'];
+
+/* ---------- experiments: English base + Chinese text ---------- */
+const A=[
+{id:'square',cat:'calm',m:3,type:'breathe',
+ en:{t:'Square breathing',b:'In, hold, out, hold — four counts each.',why:'Slow breathing tells your body to ease off.'},
+ zh:{t:'方块呼吸',b:'吸气、屏息、呼气、屏息，各数四拍。',why:'缓慢均匀的呼吸，告诉身体可以放松了。'}},
+{id:'ground',cat:'calm',m:4,type:'steps',input:true,
+ en:{t:'Grounding',b:'5-4-3-2-1: use your senses to come back.',why:'Naming things quiets racing thoughts.',
+  steps:[['5 things you see','Look slowly. Small things count.'],['4 things you feel','Feet, chair, sleeves, air.'],['3 things you hear','Near or far — even your breath.'],['2 things you smell','Or two smells you love.'],['1 thing you taste','Or one kind word to yourself.']]},
+ zh:{t:'着陆练习',b:'5-4-3-2-1，用五感回到当下。',why:'说出身边的事物，把注意力从纷乱思绪中拉回来。',
+  steps:[['5 样看到的','慢慢看，小东西也算。'],['4 样感觉到的','脚、椅子、袖子、空气。'],['3 种听到的','远近都行，呼吸也算。'],['2 种闻到的','或两种你喜欢的气味。'],['1 种尝到的','或一句对自己的好话。']]}},
+{id:'scan',cat:'calm',m:3,type:'steps',timed:45,
+ en:{t:'Body scan',b:'Head to toe, let each part soften.',why:'Noticing tension helps you release it.',
+  steps:[['Head and jaw','Unclench your jaw. Soften your forehead.'],['Shoulders and arms','Drop your shoulders. Loosen your hands.'],['Chest and belly','Notice your breath. Don’t change it.'],['Legs and feet','Feel the floor holding you up.']]},
+ zh:{t:'身体扫描',b:'从头到脚，让每个部位放松。',why:'留意哪里紧绷，往往就是放松的开始。',
+  steps:[['头部和下巴','松开牙关，舒展额头。'],['肩膀和手臂','沉下肩膀，放松双手。'],['胸口和腹部','留意呼吸，不必改变。'],['双腿和双脚','感受地面托住你。']]}},
+{id:'good3',cat:'reflect',m:5,type:'prompts',
+ en:{t:'Three good things',b:'Three things that went well today.',why:'Spotting good things helps you see more.',prompts:['One good thing today','Another, however small','A third — and your part in it']},
+ zh:{t:'三件好事',b:'写下今天顺利的三件事。',why:'主动寻找好事，会更常留意到它们，也睡得更好。',prompts:['今天的一件好事','另一件，再小也行','第三件，以及你的功劳']}},
+{id:'worry',cat:'reflect',m:6,type:'prompts',
+ en:{t:'Worry sorter',b:'Act on it, or let it go for now.',why:'Worries shrink once they’re on paper.',prompts:['What’s the worry?','Can you act? What’s the first step?','If not, what would you tell a friend?']},
+ zh:{t:'烦恼分拣',b:'能做点什么，还是先放一放？',why:'写下来，烦恼就变小了。',prompts:['烦恼是什么？','能做点什么吗？第一步是？','如果不能，你会怎么劝朋友？']}},
+{id:'values',cat:'reflect',m:5,type:'pick',
+ en:{t:'Values compass',b:'Pick your top three values.',why:'Knowing what matters makes choices easier.',
+  opts:['Adventure','Balance','Belonging','Courage','Creativity','Curiosity','Family','Fairness','Friendship','Growth','Health','Honesty','Independence','Kindness','Learning','Play','Purpose','Rest']},
+ zh:{t:'价值指南针',b:'选出你最看重的三个价值。',why:'清楚自己在乎什么，忙碌时更容易做选择。',
+  opts:['冒险','平衡','归属感','勇气','创造力','好奇心','家人','公平','友谊','成长','健康','诚实','独立','善良','学习','玩乐','意义','休息']}},
+{id:'friend',cat:'reflect',m:6,type:'prompts',
+ en:{t:'Be your own friend',b:'Rewrite a harsh thought, kindly.',why:'Self-kindness helps you bounce back faster.',prompts:['A harsh thing you tell yourself','What would a good friend say?','One kind thing to do for yourself']},
+ zh:{t:'做自己的朋友',b:'温柔地改写一句自我批评。',why:'自我关怀能帮你更快从失误中恢复。',prompts:['你对自己说的一句狠话','好朋友会怎么回应？','今天为自己做一件好事']}},
+{id:'kind',cat:'connect',m:7,type:'grid',
+ en:{t:'Kindness bingo',b:'Small acts for others, all week.',why:'Kindness lifts the giver’s mood too.',
+  cells:['Thank a staff member by name','Hold the elevator','Message a friend you miss','Share your notes','Compliment someone’s work','Invite someone to lunch','Leave a kind sticky note','Ask a roommate how they are','Share a song you love']},
+ zh:{t:'善意宾果',b:'一周内，为他人做些小事。',why:'善待他人，自己的心情也会变好。',
+  cells:['叫出名字感谢工作人员','帮人按住电梯','给想念的朋友发消息','分享你的笔记','称赞别人的作品','约人一起吃午饭','留一张暖心便利贴','问问室友过得好吗','分享一首喜欢的歌']}},
+{id:'reach',cat:'connect',m:4,type:'prompts',
+ en:{t:'Reach out',b:'Draft a short message to someone.',why:'One message can restart a connection.',prompts:['Who have you been missing?','Draft a short message']},
+ zh:{t:'主动联系',b:'给一个人写条短消息。',why:'远离家乡时孤独很常见，一条消息就能重新连上。',prompts:['你想念谁？','写一条短消息']}},
+{id:'stretch',cat:'move',m:3,type:'steps',timed:30,
+ en:{t:'Desk stretches',b:'Four 30-second stretches.',why:'Moving hourly eases strain and resets focus.',
+  steps:[['Neck rolls','Drop your chin, roll side to side.'],['Shoulder squeeze','Squeeze shoulder blades, then release.'],['Seated twist','Hold your chair, turn each way.'],['Wrist stretch','Palm up, ease your fingers back.']]},
+ zh:{t:'课桌伸展',b:'四个 30 秒伸展动作。',why:'每小时活动一下，缓解颈背，重启专注。',
+  steps:[['转动颈部','低头，左右慢慢转动。'],['夹紧肩胛','夹紧肩胛骨，再放松。'],['坐姿扭转','扶住椅背，左右转身。'],['伸展手腕','掌心向上，轻扳手指。']]}},
+{id:'walk',cat:'move',m:15,type:'check',
+ en:{t:'Noticing walk',b:'A slow walk around Qiantan.',why:'Movement, daylight and a screen break in one.',
+  items:['Something green','An unexpected color','A sound you like','A place to sit','A café or bakery smell','Someone smiling','What the sky is doing']},
+ zh:{t:'观察散步',b:'在前滩慢慢走一圈。',why:'活动、日光、远离屏幕，一次全有。',
+  items:['一抹绿色','一种意外的颜色','一个喜欢的声音','一个想坐下的地方','咖啡馆或面包香','一个微笑的人','此刻的天空']}},
+{id:'wind',cat:'rest',m:20,type:'check',
+ en:{t:'Wind-down routine',b:'A checklist for the hour before bed.',why:'A steady routine tells your body sleep is coming.',
+  items:['Set alarm, phone face down','Dim the lights','Write tomorrow’s top three','A warm, caffeine-free drink','Read or listen to something calm','Lights out, same time as last night']},
+ zh:{t:'睡前流程',b:'睡前一小时的清单。',why:'固定流程提醒身体：该睡觉了。',
+  items:['定闹钟，手机扣下','调暗灯光','写下明天三件事','喝杯温热无咖啡因饮品','读点或听点舒缓的','和昨晚同一时间关灯']}},
+{id:'sleep',cat:'learn',m:3,type:'learn',
+ en:{t:'Sleep and study',b:'Why all-nighters backfire.',why:'Four quick reads, one idea each.',
+  cards:[['Sleep saves what you learn','Your brain locks in new memories overnight.'],['Aim for 7–9 hours','Less sleep hurts focus, mood and immunity.'],['Consistency beats catch-up','Similar bed and wake times, even on weekends.'],['Try tonight','Set a lights-out time and an alarm 30 minutes before.']]},
+ zh:{t:'睡眠与学习',b:'为什么通宵会适得其反。',why:'四条短读，每条一个要点。',
+  cards:[['睡眠帮你记住','夜里大脑会回放并巩固新记忆。'],['睡够 7–9 小时','睡不够会影响专注、情绪和免疫力。'],['规律胜过补觉','每天差不多时间睡、起，周末也一样。'],['今晚试试','定好关灯时间，提前 30 分钟设闹钟。']]}},
+{id:'stress',cat:'learn',m:3,type:'learn',curve:true,
+ en:{t:'Good stress',b:'Some pressure helps. Too much doesn’t.',why:'Four quick reads, one idea each.',
+  cards:[['Some stress helps','A racing heart and focus help you perform.'],['Past the peak, it backfires','Nonstop pressure narrows thinking and hurts sleep.'],['Know your signs','Tight shoulders, short temper, 2am scrolling.'],['Try this','Spot a sign? Do a 3-minute calm experiment.']]},
+ zh:{t:'好压力',b:'适度压力有帮助，太多则不然。',why:'四条短读，每条一个要点。',
+  cards:[['有些压力有用','心跳加快、注意力集中，是在为表现做准备。'],['过了峰值会反噬','压力不停累积，思路变窄、睡眠变差。'],['认识你的信号','肩膀紧、易发火、凌晨两点刷手机。'],['试试这个','发现信号？先做一个三分钟平静练习。']]}},
+{id:'doodle',cat:'create',m:5,type:'draw',
+ en:{t:'Symmetry doodle',b:'Draw and watch it mirror.',why:'Low-stakes drawing quiets a busy mind.'},
+ zh:{t:'对称涂鸦',b:'随手画，看它变成图案。',why:'没有压力的涂画能让思绪安静下来，怎么画都对。'}},
+{id:'tooth',cat:'calm',m:2,type:'steps',
+ en:{t:'Mindful brushing',b:'Two minutes of full attention.',why:'Everyday attention trains mindfulness.',
+  steps:[['Start','Notice the brush and the taste.'],['Follow the feeling','Each tooth, the sound, the water.'],['Mind wanders?','Notice where, then come back.'],['Finish slowly','Rinse and notice how it feels.']]},
+ zh:{t:'正念刷牙',b:'两分钟，全神贯注。',why:'专注做一件日常小事，练的就是正念。',
+  steps:[['开始','留意牙刷和牙膏的味道。'],['跟随感觉','每颗牙、声音、水温。'],['走神了？','留意跑去哪，再回来。'],['慢慢结束','漱口，感受此刻。']]}},
+{id:'awe',cat:'reflect',m:5,type:'prompts',
+ en:{t:'Look for awe',b:'Find something vast or beautiful.',why:'Awe makes everyday worries feel smaller.',prompts:['What amazed you today?','How did it feel?','Where could you find more?']},
+ zh:{t:'寻找敬畏',b:'找到一样宏大或美丽的东西。',why:'敬畏会让日常烦恼显得更小。',prompts:['今天什么让你惊叹？','它带给你什么感觉？','还能去哪里找到？']}},
+{id:'forgive',cat:'reflect',m:6,type:'prompts',
+ en:{t:'Loosen a grudge',b:'Put down a small hurt.',why:'Forgiving isn’t excusing — it frees you.',prompts:['A small hurt you still carry','What has holding on cost you?','What would letting go look like?']},
+ zh:{t:'放下心结',b:'放下一件小委屈。',why:'原谅不是开脱，而是为自己放下重量。',prompts:['一件还放不下的小委屈','放不下让你付出了什么？','放下会是什么样子？']}},
+{id:'funny',cat:'play',m:3,type:'prompts',
+ en:{t:'Spot the funny',b:'Three things that made you laugh.',why:'Humor eases tension. Look and you’ll find it.',prompts:['Something funny you saw','Something you laughed at yourself about','Who or what always gets you?']},
+ zh:{t:'发现好笑的事',b:'今天让你笑的三件事。',why:'幽默能缓解紧张，越找越多。',prompts:['看到的一件好笑的事','一件自嘲的事','总能逗乐你的人或事？']}},
+{id:'vent',cat:'create',m:5,type:'vent',
+ en:{t:'Let it out',b:'Write it all, then let it go.',why:'Writing it out helps. Nothing is saved.'},
+ zh:{t:'情绪出口',b:'全写出来，然后放手。',why:'写出来会好受些，不会保存。'}},
+{id:'future',cat:'grow',m:8,type:'prompts',
+ en:{t:'Future you',b:'Advice from graduation-day you.',why:'Picturing your future builds hope.',prompts:['At graduation, you’re proud of…','Future you’s advice for now','One step this week']},
+ zh:{t:'未来的你',b:'毕业那天的你给的建议。',why:'想象想要的未来，能带来动力和希望。',prompts:['毕业那天，你为什么骄傲？','未来的你给现在的建议','本周迈出的一步']}},
+{id:'brave',cat:'grow',m:8,type:'prompts',
+ en:{t:'Brave steps',b:'Break a fear into small steps.',why:'Small brave steps build confidence.',prompts:['Something you’ve been avoiding','The easiest first step','A middle step','The final step']},
+ zh:{t:'勇气阶梯',b:'把害怕的事拆成小步骤。',why:'一次一小步面对恐惧，自信就会增长。',prompts:['一件你在逃避的事','最简单的第一步','中间的一步','最后一步']}},
+{id:'teach',cat:'grow',m:10,type:'prompts',
+ en:{t:'Teach it back',b:'Explain something you just learned.',why:'Explaining something helps you learn it.',prompts:['Something you learned this week','Explain it in three sentences','Who could you share it with?']},
+ zh:{t:'讲给别人听',b:'解释一样你刚学到的东西。',why:'用自己的话解释，是最好的学习方法之一。',prompts:['这周学到的一样东西','用三句话解释它','可以讲给谁听？']}},
+{id:'skill',cat:'grow',m:15,type:'focus',mins:15,
+ en:{t:'Skill sprint',b:'15 minutes on one hard part.',why:'Practicing the hard part is how you improve.',q:'What will you practice?'},
+ zh:{t:'技能冲刺',b:'15 分钟，专攻一个难点。',why:'有意识地练习难点，才会进步。',q:'你要练习什么？'}},
+{id:'focus',cat:'grow',m:30,type:'focus',mins:25,
+ en:{t:'Focus block',b:'25 minutes on one task, then a break.',why:'Short focus beats long, distracted hours.',q:'Your one task'},
+ zh:{t:'专注时段',b:'专心 25 分钟，然后休息。',why:'短时间只做一件事，胜过长时间分心。',q:'你要做的一件事'}},
+{id:'words',cat:'play',m:5,type:'words',
+ en:{t:'Word search',b:'Twenty themed puzzles.',why:'A light puzzle gives a busy mind a real break.',q:'Which word do you want more of?'},
+ zh:{t:'找词游戏',b:'二十个主题谜题。',why:'轻松的谜题让忙碌的大脑真正休息。',q:'这周你最想多一点哪个词？'}},
+{id:'reset',cat:'calm',m:10,type:'video',url:'https://www.youtube.com/watch?v=QHkXvPq2pQE',vt:'Reset: Decompress Your Body and Mind',len:'10:07',
+ en:{t:'Guided reset',b:'A free 10-minute video meditation.',why:'A guided pause helps you reset between tasks.'},
+ zh:{t:'引导式重置',b:'免费的 10 分钟视频冥想。',why:'有引导的停顿，帮你在任务之间重新开始。'}},
+{id:'space',cat:'calm',m:5,type:'photos',
+ en:{t:'My calm space',b:'Six photos that help you feel calm.',why:'Looking at what you love is a quick way to settle.'},
+ zh:{t:'我的平静空间',b:'六张让你平静的照片。',why:'看看你喜欢的东西，能很快平静下来。'}},
+{id:'yoga',cat:'move',m:15,type:'yoga',
+ en:{t:'Gentle yoga',b:'20 beginner poses, one at a time.',why:'Gentle stretching eases tension.'},
+ zh:{t:'轻柔瑜伽',b:'20 个入门体式，一个一个来。',why:'轻柔伸展能缓解紧张，提升心情。'}},
+{id:'color',cat:'create',m:10,type:'color',
+ en:{t:'Mindful coloring',b:'Color in an NYU site.',why:'Busy hands, calm mind.'},
+ zh:{t:'正念涂色',b:'为一个纽约大学地点涂色。',why:'涂色让双手忙碌，让心安静。'}}
+];
+const X=a=>Object.assign({},a,a[S.lang]);   /* experiment in current language */
+const byId=id=>X(A.find(a=>a.id===id));
+
+/* values used to be saved as English words — convert to positions */
+if(Array.isArray(S.grids.values)&&S.grids.values.some(v=>typeof v==='string')){const o=A.find(a=>a.id==='values').en.opts;S.grids.values=S.grids.values.map(v=>o.indexOf(v)).filter(i=>i>=0);save()}
+
+let view='today',arg=null,cat='all',timers=[];
+const stop=()=>{timers.forEach(clearInterval);timers=[]};
+const toast=k=>{const e=$('#toast');e.textContent=L(k);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)};
+
+const face=(i,col)=>{const c=(i-2)*3.2;return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${col}"/><circle cx="14" cy="16" r="2.2" fill="#fff"/><circle cx="26" cy="16" r="2.2" fill="#fff"/><path d="M12 ${26-c/2}Q20 ${26+c} 28 ${26-c/2}" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`};
+const IP={all:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+calm:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
+reflect:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+connect:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.5c3 0 5.5 2.2 5.5 5.5"/>',
+move:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+rest:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+create:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5h2A4.5 4.5 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+grow:'<path d="M12 21v-9"/><path d="M12 12C12 7.5 8.5 5 4 5c0 4.5 3.5 7 8 7zM12 15c0-4.5 3.5-7 8-7 0 4.5-3.5 7-8 7z"/>',
+play:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5v1M15 9.5v1"/>',
+learn:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k]}</svg>`;
+const icon=a=>`<span class="ic" style="background:${CC[a.cat]}">${svg(a.cat)}</span>`;
+const doneSet=()=>new Set(S.done.map(d=>d.id));
+const streak=()=>{const days=new Set([...S.done.map(d=>d.date),...Object.keys(S.moods)]);let n=0,d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n};
+const pickToday=()=>{const m=S.moods[dkey()];if(m!==undefined&&m<=1)return byId('square');const n=Math.floor(new Date(dkey()).getTime()/864e5);return X(A[n%A.length])};
+const card=a=>`<button class="act" data-a="open" data-v="${a.id}">${icon(a)}<div><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p><div class="meta"><span class="tag">${L('cats')[a.cat]}</span><span class="tag">${L('min')(a.m)}</span>${doneSet().has(a.id)?`<span class="tag d">${L('tried')}</span>`:''}</div></div></button>`;
+const greet=()=>{const h=new Date().getHours();return L('greet')(L(h<12?'gm':h<18?'ga':'ge'),esc(S.name))};
+const fmtDay=d=>d.toLocaleDateString(L('locale'),{weekday:'long',month:'long',day:'numeric'});
+
+const V={
+today(){
+  const m=S.moods[dkey()],f=pickToday(),M=L('moods');
+  return `<div class="hi"><h2>${greet()}</h2><p>${fmtDay(new Date())}</p></div>
+  <div class="card"><h3>${L('moodQ')}</h3>
+  <div class="moods" role="group" aria-label="${L('aMood')}">${M.map((l,i)=>`<button data-a="mood" data-v="${i}" aria-pressed="${m===i}">${face(i,MC[i])}${l}</button>`).join('')}</div>
+  ${m===undefined?`<p class="note">${L('moodHint')}</p>`:m<=1?`<div class="nudge">${L('moodLow')} <button data-a="tab" data-v="support">${L('seeSupport')}</button></div>`:`<p class="note">${L('logged')(M[m])}</p>`}
+  </div>
+  <div class="feat"><div class="k">${L('featK')}</div><h3>${esc(f.t)}</h3><p>${esc(f.b)}</p><div class="row"><span class="tag" style="background:rgba(255,255,255,.18);color:#fff">${L('cats')[f.cat]} · ${L('min')(f.m)}</span><button class="btn w" data-a="open" data-v="${f.id}">${L('start')}</button></div></div>
+  <div class="stats"><div><b>${S.done.length}</b><span>${L('sDone')}</span></div><div><b>${streak()}</b><span>${L('sStreak')}</span></div><div><b>${S.journal.length}</b><span>${L('sEntries')}</span></div></div>
+  <div class="sec">${L('quick')}<button data-a="cat" data-v="calm">${L('seeAll')}</button></div>
+  <div class="quick">${A.filter(a=>a.cat==='calm').slice(0,4).map(X).map(a=>`<button data-a="open" data-v="${a.id}"><i style="background:${CC[a.cat]}">${svg(a.cat)}</i><b>${esc(a.t)}</b><span>${L('min')(a.m)}</span></button>`).join('')}</div>
+  <button class="sos" data-a="tab" data-v="support"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.4 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><span><b>${L('sosT')}</b><span>${L('sosS')}</span></span></button>`;
+},
+explore(){
+  const list=A.filter(a=>cat==='all'||a.cat===cat).map(X);
+  return `<div class="hi"><h2>${L('expT')}</h2><p>${L('expS')}</p></div>
+  <div class="chips" role="group" aria-label="${L('aFilter')}">${[['all',L('all')],...Object.entries(L('cats'))].map(([k,l])=>`<button data-a="cat" data-v="${k}" aria-pressed="${cat===k}">${svg(k)}${l}</button>`).join('')}</div>
+  ${list.map(card).join('')}`;
+},
+act(){
+  const a=byId(arg);let body='';
+  if(a.type==='breathe')body=`<div class="orbw"><div id="orb"></div><div class="orbt"><b id="bl">${L('ready')}</b><span id="bc"></span></div></div><p class="cyc" id="by">${L('rounds4')}</p><button class="btn blk" data-a="breathe" id="bb">${L('startB')}</button>`;
+  if(a.type==='steps')body=a.steps.map((s,i)=>`<div class="step"><h4><span class="n">${i+1}</span>${esc(s[0])}</h4><p>${esc(s[1])}</p>${a.input?`<textarea rows="1" data-q="${esc(s[0])}" aria-label="${esc(s[0])}" placeholder="${L('jot')}"></textarea>`:''}${a.timed?`<button class="btn o" data-a="timer" data-v="${a.timed}">${L('startS')(a.timed)}</button>`:''}</div>`).join('');
+  if(a.type==='prompts')body=a.prompts.map((p,i)=>`<div class="step"><h4><span class="n">${i+1}</span>${esc(p)}</h4><textarea rows="1" data-q="${esc(p)}" aria-label="${esc(p)}"></textarea></div>`).join('');
+  if(a.type==='pick'){const sel=S.grids[a.id]||[];body=`<div class="step"><h4>${L('choose3')}</h4><div class="picks" style="margin-top:10px">${a.opts.map((o,i)=>`<button data-a="pick" data-v="${i}" aria-pressed="${sel.includes(i)}">${esc(o)}</button>`).join('')}</div></div><div class="step"><h4>${L('small')}</h4><textarea rows="1" data-q="${L('smallQ')}" aria-label="${L('smallQ')}"></textarea></div>`}
+  if(a.type==='grid'){const g=S.grids[a.id]||[];body=`<div class="grid">${a.cells.map((c,i)=>`<button data-a="cell" data-v="${i}" aria-pressed="${g.includes(i)}">${esc(c)}</button>`).join('')}</div><p class="bingo" id="bg">${bingo(g)?L('bingo'):''}</p>`}
+  if(a.type==='check'){const c=S.checks[a.id]||[];body=`<div class="cl">${a.items.map((t,i)=>`<button data-a="chk" data-v="${i}" aria-pressed="${c.includes(i)}"><span class="box"></span><span>${esc(t)}</span></button>`).join('')}</div><button class="btn o" data-a="reset" style="margin-top:4px;padding:8px 14px;font-size:12.5px">${L('clearTicks')}</button>`}
+  if(a.type==='learn')body=a.cards.map((c,i)=>`<div class="lc"><h4>${esc(c[0])}</h4><p>${esc(c[1])}</p>${a.curve&&i===1?curve():''}</div>`).join('');
+  if(a.type==='draw')body=`<canvas id="cv" aria-label="${L('aDraw')}"></canvas><div class="pal" role="group" aria-label="${L('color')}">${['#57068C','#f2b630','#c2577a','#2f7a8c','#1a1a1a'].map((c,i)=>`<button data-a="col" data-v="${c}" style="background:${c}" aria-label="${L('color')} ${i+1}" aria-pressed="${c===col}"></button>`).join('')}<button class="btn o" data-a="clr">${L('clear')}</button></div>`;
+  if(a.type==='focus')body=`<div class="orbw"><div class="ring" id="fr"><div><b id="ft"></b><span id="fl"></span></div></div></div><div class="step"><h4>${esc(a.q)}</h4><textarea rows="1" aria-label="${esc(a.q)}"></textarea></div><div class="frow"><button class="btn" data-a="fgo" id="fg"></button><button class="btn o" data-a="frs">${L('fReset')}</button></div>`;
+  if(a.type==='words'){const P=WP.find(p=>p.id===wpid);
+    if(!P)body=`<p class="note" style="margin:0 0 10px">${L('wsPick')}</p><div class="pz">${WP.map(p=>{const f=(S.grids[wsKey(p.id)]||[]).length,t=p[S.lang].w.length;return `<button data-a="wpz" data-v="${p.id}" class="${f===t?'dn':''}"><b>${esc(p[S.lang].t)}</b><span>${f===t?L('wsDone'):L('wsFound')(f,t)}</span><i><u style="width:${f/t*100}%"></u></i></button>`}).join('')}</div>`;
+    else{const W=getWS(wpid),f=S.grids[wsKey(wpid)]||[],fc=foundCells(W,f),all=f.length===W.words.length;
+    body=`<div class="colhd"><button class="btn o" data-a="wpz" data-v="">${L('allPz')}</button><span><b>${esc(P[S.lang].t)}</b>${L('wsHint')}</span></div><div id="wg" class="wg${W.n>9?' sm':''}" style="grid-template-columns:repeat(${W.n},minmax(0,1fr))">${W.g.map((ch,k)=>`<div data-k="${k}" class="${fc.has(k)?'f':''}">${esc(ch)}</div>`).join('')}</div>
+    <div class="wl">${W.words.map((w,i)=>`<span class="${f.includes(i)?'ok':''}">${esc(w)}</span>`).join('')}</div><p class="cyc" style="margin-top:10px">${all?L('wsAll'):L('wsFound')(f.length,W.words.length)}</p>
+    ${all&&wpid==='good'?`<div class="step"><h4>${esc(a.q)}</h4><textarea rows="1" data-q="${esc(a.q)}" aria-label="${esc(a.q)}"></textarea></div>`:''}
+    ${all?`<div class="frow" style="grid-template-columns:1fr 1fr"><button class="btn o" data-a="wreset">${L('wsAgain')}</button><button class="btn" data-a="wnext">${L('wsNext')}</button></div>`:''}`}}
+  if(a.type==='color'){const st=SITES.find(x=>x.id===pic);
+    if(!st)body=[0,1].map(g=>`<h4 class="sitesh">${L(g?'sitesG':'sitesD')}</h4><div class="sites">${SITES.filter(x=>x.g===g).map(x=>`<button data-a="pic" data-v="${x.id}">${sitePic(x)}<b>${esc(x[S.lang][0])}</b><span>${esc(x[S.lang][1])}</span></button>`).join('')}</div>`).join('');
+    else body=`<div class="colhd"><button class="btn o" data-a="pic" data-v="">${L('allSites')}</button><span><b>${esc(st[S.lang][0])}</b>${esc(st[S.lang][1])}</span></div>
+    <div id="cwrap">${sitePic(st,true)}</div>
+    <div class="pal big" role="group" aria-label="${L('color')}">${CPAL.map((c,i)=>`<button data-a="ccol" data-v="${c}" style="background:${c}" aria-label="${L('color')} ${i+1}" aria-pressed="${c===ccol}"></button>`).join('')}</div>
+    <div class="frow"><p class="note" style="margin:0;align-self:center">${L('colHint')}</p><button class="btn o" data-a="cclr">${L('clearPic')}</button></div>`}
+  if(a.type==='video'){const alt=['square','scan'].map(byId);
+    body=`<a class="vid" href="${a.url}" target="_blank" rel="noopener"><span class="vp"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#3a2700"/></svg></span><b>${esc(a.vt)}</b><span>${L('vBy')} · ${a.len}</span></a>
+    <a class="btn blk vbtn" href="${a.url}" target="_blank" rel="noopener">${L('vWatch')}</a>
+    <p class="note">${L('vNote')}</p><p class="note">${L('vAlt')} <button class="lnk" data-a="open" data-v="square">${esc(alt[0].t)}</button> · <button class="lnk" data-a="open" data-v="scan">${esc(alt[1].t)}</button></p>`}
+  if(a.type==='yoga'){
+    if(ypose===null)body=`<div class="nudge" style="margin:0 0 12px">${L('ySafe')}</div><div class="yg">${YP.map((p,i)=>`<button data-a="ypose" data-v="${i}">${ysvg(p)}<b>${esc(p[S.lang][0])}</b>${p.sides?`<span>${L('ySides')}</span>`:''}</button>`).join('')}</div>`;
+    else{const p=YP[ypose];body=`<div class="colhd"><button class="btn o" data-a="ypose" data-v="">${L('allPoses')}</button><span><b>${ypose+1} / ${YP.length}</b>${L('ySafe')}</span></div>
+      <div class="yd">${ysvg(p)}<h3>${esc(p[S.lang][0])}</h3><p>${esc(p[S.lang][1])}</p>${p.sides?`<span class="tag">${L('ySides')}</span>`:''}<button class="btn o" data-a="timer" data-v="30">${L('startS')(30)}</button></div>
+      <div class="frow" style="grid-template-columns:1fr 1fr"><button class="btn o" data-a="ystep" data-v="-1" ${ypose===0?'disabled':''}>${L('yPrev')}</button><button class="btn" data-a="ystep" data-v="1" ${ypose===YP.length-1?'disabled':''}>${L('yNext')}</button></div>`}}
+  if(a.type==='vent')body=`<textarea id="vt" class="vent" aria-label="${esc(a.t)}" placeholder="${L('ventPh')}"></textarea><button class="btn blk" data-a="vent" style="margin-top:10px">${L('ventBtn')}</button>`;
+  if(a.type==='photos'){const n=PHOTOS.filter(Boolean).length;
+    return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div>
+    <p class="note" style="margin:0 0 10px">${L('phHint')}</p>
+    <div class="phg">${PHOTOS.map((p,i)=>p?`<button class="pht" data-a="phslot" data-v="${i}" aria-label="${L('phTagQ')}"><img src="${p.src}" alt="">${p.tag!=null?`<span>${L('phTags')[p.tag]}</span>`:''}</button>`:`<button class="pht e" data-a="phslot" data-v="${i}"><b>+</b><span>${L('phAdd')}</span></button>`).join('')}</div>
+    ${n?`<button class="btn blk" data-a="phview" style="margin-top:12px">${L('phView')}</button>`:''}<p class="donep" style="margin-top:8px">${L('phLocal')}</p>`}
+  if(a.type==='vent')return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div><div class="why"><b>${L('why')}</b> ${esc(a.why)}</div>${body}`;
+  const writes=['prompts','pick'].includes(a.type)||a.input||(a.type==='words'&&wpid==='good'&&(S.grids[wsKey('good')]||[]).length===8),n=S.done.filter(d=>d.id===a.id).length;
+  return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div>
+  <div class="why"><b>${L('why')}</b> ${esc(a.why)}</div>${body}
+  <div class="foot">${writes?`<button class="btn blk" data-a="savej">${L('saveJ')}</button>`:`<button class="btn blk" data-a="done">${L('triedThis')}</button>`}<p class="donep">${n?L('triedN')(n):L('notesLocal')}</p></div>`;
+},
+journal(){
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return d}),M=L('moods');
+  return `<div class="hi"><h2>${L('jT')}</h2><p>${L('jS')}</p></div>
+  <div class="card"><h3>${L('chartT')}</h3>
+  <div class="chart" role="img" aria-label="${L('aChart')}">${days.map(d=>{const m=S.moods[dkey(d)];return `<div>${m===undefined?'<i class="e"></i>':`<i style="height:${(m+1)*20}%;background:${MC[m]}" title="${M[m]}"></i>`}</div>`}).join('')}</div>
+  <div class="cx">${days.map((d,i)=>`<span>${i%2?'':d.getDate()}</span>`).join('')}</div>
+  <p class="note">${Object.keys(S.moods).length?L('chartHint'):L('chartEmpty')}</p></div>
+  ${inWecom?`<div class="nudge">${L('inWecom')} <button data-a="you">→</button></div>`:''}
+  <div class="sec">${L('entries')}${S.journal.length?`<button data-a="jcopy">${L('jCopy')}</button>`:''}</div>
+  ${S.journal.length?S.journal.slice().reverse().map(e=>`<article class="ent"><div class="top"><h4>${esc(e.title)}</h4><button class="del" data-a="del" data-v="${esc(e.id)}">${L('del')}</button></div><time>${new Date(e.ts).toLocaleString(L('locale'),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</time><dl>${e.lines.map(l=>`<dt>${esc(l.q)}</dt><dd>${esc(l.a)}</dd>`).join('')}</dl></article>`).join(''):`<div class="empty">${L('emptyJ')}<br><br><button class="btn" data-a="open" data-v="good3">${L('tryG')}</button></div>`}`;
+},
+support(){
+  return `<div class="hi"><h2>${L('supT')}</h2><p>${L('supS')}</p></div>
+  <div class="sup u"><h3>${L('urgT')}</h3><p>${L('urgP')}</p>
+   <div class="ln"><span><b>${L('cs')}</b><small>${L('cs24')}</small></span><a href="tel:+862120595500">021-2059-5500</a></div>
+   <div class="ln"><span><b>${L('amb')}</b><small>${L('mc')}</small></span><a href="tel:120">120</a></div>
+   <div class="ln"><span><b>${L('police')}</b><small>${L('mc')}</small></span><a href="tel:110">110</a></div></div>
+  <div class="sup"><h3>${L('weT')}</h3><p>${L('weP')}</p>
+   <div class="ln"><span><b>${L('fromCN')}</b></span><a href="tel:+862120599999">+86-21-2059-9999</a></div>
+   <div class="ln"><span><b>${L('intl')}</b></span><a href="tel:+12124439999">+1-212-443-9999</a></div>
+   <div class="ln"><span><b>${L('chat')}</b><small>${L('chatApp')}</small></span></div></div>
+  <div class="sup"><h3>${L('shcT')}</h3><p>${L('shcP')}</p>
+   <div class="ln"><span><b>${L('appt')}</b><small>${L('apptS')}</small></span><a href="tel:+862120595353">021-2059-5353</a></div>
+   <div class="ln"><span><b>${L('email')}</b></span><a href="mailto:shanghai.health@nyu.edu">shanghai.health@nyu.edu</a></div>
+   <div class="ln"><span><b>${L('ah')}</b><small>${L('ahS')}</small></span></div></div>
+  <p class="src">${L('src')} <a href="https://shanghai.nyu.edu/campus-life/health-wellness">shanghai.nyu.edu/campus-life/health-wellness</a>${L('srcTail')}</p>`;
+}
+};
+
+const curve=()=>{const c=L('curve');return `<svg viewBox="0 0 300 140" role="img" aria-label="${c[3]}"><path d="M20 120 C80 120 110 25 150 25 S220 120 280 120" fill="none" stroke="#57068C" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="124" x2="280" y2="124" stroke="currentColor" opacity=".3"/><circle cx="150" cy="25" r="6" fill="#f2b630"/><text x="150" y="14" text-anchor="middle" font-size="11" fill="currentColor">${c[0]}</text><text x="40" y="104" font-size="11" fill="currentColor">${c[1]}</text><text x="280" y="104" text-anchor="end" font-size="11" fill="currentColor">${c[2]}</text><text x="150" y="138" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${c[3]}</text></svg>`};
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const bingo=g=>LINES.some(l=>l.every(i=>g.includes(i)));
+
+/* fixed text in the page markup */
+function applyLang(){
+  document.documentElement.lang=S.lang==='zh'?'zh-CN':'en';
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=L(el.dataset.i));
+  document.querySelectorAll('.lang').forEach(b=>{b.textContent=L('langBtn');b.lang=S.lang==='zh'?'en':'zh';b.setAttribute('aria-label',L('langLabel'))});
+  $('#oname').placeholder=L('namePh');$('#av').setAttribute('aria-label',L('aProfile'));
+  document.title=L('brand');
+  if($('#oerr').textContent)$('#oerr').textContent='';
+}
+function render(){
+  stop();
+  const s=$('#scr'),y=s.scrollTop;s.innerHTML=V[view]();s.scrollTop=keep?y:0;keep=false;
+  const tab=view==='act'?'explore':view;
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
+  $('#av').textContent=(S.name||'?').trim().slice(0,2).toUpperCase();
+  if(view==='act'&&byId(arg).type==='draw')initDraw();
+  if(view==='act'&&byId(arg).type==='words')initWords();
+  if(view==='act'&&byId(arg).type==='focus'){if(F.id!==arg)fInit(byId(arg));F.run=false;fDraw()}
+  const p=document.querySelector('.chips [aria-pressed=true]');if(p){const r=p.parentNode;r.scrollLeft=p.offsetLeft-r.offsetLeft-(r.clientWidth-p.offsetWidth)/2}
+}
+let keep=false;
+const go=(v,a=null)=>{view=v;arg=a;render()};
+const markDone=id=>{S.done.push({id,date:dkey(),ts:Date.now()});save()};
+
+/* word search: 20 themed puzzles */
+const W2=(id,et,ew,zt,zw)=>({id,en:{t:et,w:ew.split(' ')},zh:{t:zt,w:zw.split(' ')}});
+const WP=[
+W2('good','Feel-good words','HOPE CALM KIND BRAVE JOY TRUST REST GRATEFUL','好词','希望 平静 善良 勇气 快乐 感恩 信任 休息'),
+W2('sites','NYU around the world','ACCRA BERLIN FLORENCE LONDON MADRID PARIS PRAGUE SYDNEY','纽约大学全球地点','上海 纽约 阿布扎比 伦敦 巴黎 柏林 悉尼 布拉格'),
+W2('cities','Chinese cities','BEIJING SHANGHAI CHENGDU XIAN HANGZHOU SUZHOU WUHAN KUNMING','中国城市','北京 上海 成都 西安 杭州 苏州 武汉 昆明'),
+W2('majors','Fields of study','BIOLOGY BUSINESS CHEMISTRY ECONOMICS PHYSICS FINANCE HISTORY MATH','学科专业','生物 商学 化学 经济学 物理 金融 数学 计算机'),
+W2('films','Funny films','ELF SHREK CLUELESS AIRPLANE ZOOLANDER PADDINGTON BARBIE HOMEALONE','喜剧电影','功夫 大话西游 夏洛特烦恼 疯狂的石头 西虹市首富 唐人街探案 你好李焕英 泰囧'),
+W2('food','Shanghai eats','DUMPLING NOODLES BAOZI WONTON SCALLION CRAB TOFU TEA','上海美食','小笼包 生煎 葱油饼 馄饨 大闸蟹 粢饭团 红烧肉 豆浆'),
+W2('calm','Calm places','BEACH FOREST GARDEN LAKE LIBRARY MEADOW RIVER PARK','安静的地方','海边 森林 花园 湖边 图书馆 草地 河边 公园'),
+W2('kind','Small kindnesses','HUG SMILE THANKS SHARE LISTEN HELP CALL INVITE','小小善意','拥抱 微笑 谢谢 分享 倾听 帮忙 问候 邀请'),
+W2('sleep','Sleepy time','PILLOW DREAM BLANKET NAP MOON QUIET YAWN SLIPPERS','睡个好觉','枕头 做梦 被子 午睡 月亮 安静 哈欠 晚安'),
+W2('nature','Outdoors','TREE OCEAN MOUNTAIN FLOWER SUNSET RAIN CLOUD BIRD','大自然','大树 海洋 高山 花朵 日落 下雨 白云 小鸟'),
+W2('animals','Cute animals','PANDA OTTER KOALA PUPPY KITTEN RABBIT DOLPHIN PENGUIN','可爱动物','熊猫 水獭 考拉 小狗 小猫 兔子 海豚 企鹅'),
+W2('hobbies','Hobbies','READING DRAWING COOKING DANCING HIKING GAMING SINGING KNITTING','兴趣爱好','阅读 画画 做饭 跳舞 徒步 游戏 唱歌 编织'),
+W2('music','Music','PIANO GUITAR DRUMS VIOLIN FLUTE CELLO ERHU PIPA','乐器','钢琴 吉他 架子鼓 小提琴 长笛 大提琴 二胡 琵琶'),
+W2('sports','Get moving','SOCCER TENNIS BADMINTON SWIMMING YOGA RUNNING CYCLING TAICHI','运动','足球 网球 羽毛球 游泳 瑜伽 跑步 骑行 太极'),
+W2('seasons','Seasons and weather','SPRING SUMMER AUTUMN WINTER SUNNY BREEZE SNOW RAINBOW','四季天气','春天 夏天 秋天 冬天 晴天 微风 下雪 彩虹'),
+W2('colors','Colors','VIOLET GOLD CORAL TEAL CRIMSON IVORY AMBER INDIGO','颜色','紫色 金色 珊瑚色 青色 深红 象牙白 琥珀色 靛蓝'),
+W2('festivals','Celebrations','LANTERN MOONCAKE FIREWORK DRAGON HONGBAO PARADE FEAST CANDLE','节日','春节 元宵 中秋 端午 灯笼 月饼 烟花 红包'),
+W2('study','Study kit','NOTEBOOK PENCIL LAPTOP PLANNER ERASER BACKPACK STAPLER MARKER','学习用品','笔记本 铅笔 电脑 计划本 橡皮 书包 订书机 荧光笔'),
+W2('drinks','Café break','COFFEE MATCHA BOBA COCOA JUICE LATTE SMOOTHIE LEMONADE','饮品时间','咖啡 抹茶 奶茶 可可 果汁 拿铁 酸梅汤 柠檬水'),
+W2('space','Space','PLANET COMET GALAXY ROCKET STAR ORBIT NEBULA ASTRONAUT','太空','行星 彗星 银河 火箭 星星 轨道 星云 宇航员')
+];
+let wpid=null;
+const wsKey=id=>'ws_'+S.lang+'_'+id;
+['en','zh'].forEach(l=>{if(Array.isArray(S.grids['ws_'+l])){S.grids['ws_'+l+'_good']=S.grids['ws_'+l];delete S.grids['ws_'+l];save()}});
+const WSC={};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function getWS(pid){
+  const key=S.lang+pid;if(WSC[key])return WSC[key];
+  const zh=S.lang==='zh',words=WP.find(p=>p.id===pid)[S.lang].w.map(w=>[...w]),tot=words.reduce((a,w)=>a+w.length,0),mx=Math.max(...words.map(w=>w.length));
+  let n=Math.max(zh?6:8,mx,Math.ceil(Math.sqrt(tot*(zh?1.4:1.5))));
+  const used=new Set(words.flat()),FILL=zh?[...'心光爱和笑暖梦星晴花安福友真美生天月风山水家甜乐云雨新高明好学书文田林木竹石金玉'].filter(c=>!used.has(c)):[...'ABCDEFGHIJKLMNOPRSTUVWY'];
+  const D=[[0,1],[1,0],[1,1],[-1,1]];
+  for(let seed=7,tries=0;;seed++,tries++){
+    if(tries&&tries%150===0)n++;
+    const r=rng(seed+pid.length*101),g=Array(n*n).fill(null),place=[];let ok=true;
+    for(const w of words.slice().sort((a,b)=>b.length-a.length)){let done=false;
+      for(let t=0;t<400&&!done;t++){const[dr,dc]=D[Math.floor(r()*4)],r0=Math.floor(r()*n),c0=Math.floor(r()*n);
+        const cells=w.map((_,i)=>[r0+dr*i,c0+dc*i]);
+        if(cells.every(([y,x],i)=>y>=0&&y<n&&x>=0&&x<n&&(g[y*n+x]===null||g[y*n+x]===w[i]))){
+          cells.forEach(([y,x],i)=>g[y*n+x]=w[i]);place[words.indexOf(w)]=cells.map(([y,x])=>y*n+x);done=true}}
+      if(!done){ok=false;break}}
+    if(!ok)continue;
+    for(let k=0;k<g.length;k++)if(g[k]===null)g[k]=FILL[Math.floor(r()*FILL.length)];
+    return WSC[key]={n,g,place,words:words.map(w=>w.join(''))}}
+}
+const foundCells=(W,f)=>new Set(f.flatMap(i=>W.place[i]));
+function initWords(){
+  if(!$('#wg'))return;
+  const W=getWS(wpid),el=$('#wg');let start=null,pend=null,sel=[];
+  const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);const d=t&&t.closest('#wg [data-k]');return d?+d.dataset.k:null};
+  const line=(a,b)=>{const ar=Math.floor(a/W.n),ac=a%W.n,br=Math.floor(b/W.n),bc=b%W.n,dr=br-ar,dc=bc-ac;
+    if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return[a];const m=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc);
+    return[...Array(m+1)].map((_,i)=>(ar+sr*i)*W.n+ac+sc*i)};
+  const show=c=>{sel=c;el.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));c.forEach(k=>el.children[k].classList.add('s'))};
+  const finish=c=>{const str=c.map(k=>W.g[k]).join(''),f=S.grids[wsKey(wpid)]||[];
+    const i=W.words.findIndex((w,j)=>!f.includes(j)&&(w===str||[...w].reverse().join('')===str));
+    show([]);if(i<0)return;f.push(i);S.grids[wsKey(wpid)]=f;
+    if(f.length===W.words.length)markDone('words');save();toast('tWord');keep=true;render()};
+  el.onpointerdown=e=>{const k=at(e);if(k===null)return;e.preventDefault();el.setPointerCapture(e.pointerId);
+    if(pend!==null&&k!==pend){const c=line(pend,k);pend=null;if(c.length>1)finish(c);else show([]);return}
+    start=k;show([k])};
+  el.onpointermove=e=>{if(start===null)return;const k=at(e);if(k!==null)show(line(start,k))};
+  el.onpointerup=el.onpointercancel=e=>{if(start===null)return;const c=sel;start=null;
+    if(c.length<=1){pend=c[0]??null;return}pend=null;finish(c)};
+}
+
+/* coloring: NYU sites */
+let pic=null,ccol='#b59ccc';
+const CPAL=['#57068C','#b59ccc','#d96a9a','#e8826a','#f2b630','#b5523b','#8a6a4a','#7bb36e','#3a9aa8','#8cc8e8','#9a9aa6','#ffffff'];
+const Rr=(x,y,w,h,r=0)=>['rect',`x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:''}`],Cc=(x,y,r)=>['circle',`cx="${x}" cy="${y}" r="${r}"`],
+Ee=(x,y,rx,ry,a=0,ox=x,oy=y)=>['ellipse',`cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${a?` transform="rotate(${a} ${ox} ${oy})"`:''}`],Pp=d=>['path',`d="${d}"`];
+const sky=(h=215,sx=240,sy=55)=>[Rr(0,0,300,h),Cc(sx,sy,22),Ee(70,48,26,10),Ee(96,40,17,10)];
+const palm=(x,y,h=80)=>[Pp(`M${x-3} ${y}q6-${h/2} 2-${h}h4q4 ${h/2}-2 ${h}Z`),...[-60,-25,10,45,80].map(a=>Ee(x+1,y-h-14,6,18,a,x+1,y-h))];
+const tree=(x,y,r=20)=>[Rr(x-3,y,6,300-y),Cc(x,y-r+6,r)];
+const star=(x,y,r)=>Pp([...Array(10)].map((_,k)=>{const rr=k%2?r*.42:r,a=k*Math.PI/5;return(k?'L':'M')+(x+rr*Math.sin(a)).toFixed(1)+' '+(y-rr*Math.cos(a)).toFixed(1)}).join('')+'Z');
+const SITES=[
+{id:'nyc',g:0,en:['New York','Washington Square Arch'],zh:['纽约','华盛顿广场拱门'],d:()=>[...sky(),Rr(10,130,40,85),Rr(254,140,46,75),Pp('M200 215V120h6v-18h6v-16h6v-12h4v-20h2v20h4v12h6v16h6v18h6v95Z'),Rr(0,215,300,85),Rr(66,80,118,16),Pp('M70 215V96h110v119h-30v-58a25 25 0 0 0-50 0v58Z'),Ee(125,256,60,14),...tree(28,205),...tree(276,208,18)]},
+{id:'ad',g:0,en:['Abu Dhabi','Grand Mosque domes'],zh:['阿布扎比','大清真寺穹顶'],d:()=>[...sky(),Rr(0,215,300,30),Rr(0,245,300,55),Rr(40,70,10,145),Rr(250,70,10,145),Pp('M38 70l7-18 7 18Z'),Pp('M248 70l7-18 7 18Z'),Rr(60,150,180,65),Pp('M108 150a42 42 0 0 1 84 0Z'),Rr(146,96,8,14),Pp('M68 150a15 15 0 0 1 30 0Z'),Pp('M202 150a15 15 0 0 1 30 0Z'),...[78,118,162,202].map(x=>Pp(`M${x} 215v-26a10 10 0 0 1 20 0v26Z`)),...palm(20,260,70),...palm(282,262,64)]},
+{id:'sh',g:0,en:['Shanghai','Lujiazui skyline'],zh:['上海','陆家嘴天际线'],d:()=>[...sky(),Rr(0,140,42,75),Rr(84,128,30,87),Rr(246,148,54,67),Rr(272,118,28,97),Rr(60,50,6,165),Cc(63,165,20),Cc(63,106,13),Cc(63,62,6),Pp('M122 215V120h4v-10h3v-12h3v-14h4v14h3v12h3v10h4v95Z'),Pp('M160 215V92l22-14 4 4v133Z'),Pp('M168 98h12l-2 10h-8z'),Pp('M200 215C202 160 206 110 214 52c4-6 10-8 14-6-2 50-4 110-4 169Z'),Rr(0,215,300,85),Pp('M0 244Q75 232 150 244T300 244V258Q225 246 150 258T0 258Z'),Pp('M0 274Q75 262 150 274T300 274V288Q225 276 150 288T0 288Z'),Pp('M110 226h40l-6 10h-28z')]},
+{id:'accra',g:1,en:['Accra','Independence Arch'],zh:['阿克拉','独立拱门'],d:()=>[...sky(),Rr(0,215,300,85),Rr(30,104,240,18),Pp('M40 215V122h220v93h-56v-60h-108v60Z'),star(150,78,24),...palm(18,250,80),...palm(284,252,76),Ee(150,262,70,10)]},
+{id:'berlin',g:1,en:['Berlin','Brandenburg Gate'],zh:['柏林','勃兰登堡门'],d:()=>[...sky(),Rr(0,215,300,85),Rr(40,95,220,22),Rr(100,75,100,20),Pp('M130 75l6-18h28l6 18Z'),...[48,84,120,162,198,234].map(x=>Rr(x,117,18,90)),Rr(40,207,220,10),Rr(0,232,300,10),...tree(18,212,16),...tree(282,212,16)]},
+{id:'ba',g:1,en:['Buenos Aires','Obelisco'],zh:['布宜诺斯艾利斯','方尖碑'],d:()=>[...sky(),Rr(0,120,60,95),Rr(240,110,60,105),Pp('M138 215V72l12-34 12 34v143Z'),Rr(146,90,8,8),Rr(0,215,300,85),Rr(0,250,300,16),...[20,80,140,200,260].map(x=>Rr(x,256,30,4)),...tree(40,215,22),...tree(262,215,22)]},
+{id:'flo',g:1,en:['Florence','Cathedral dome'],zh:['佛罗伦萨','圣母百花大教堂穹顶'],d:()=>[...sky(),Pp('M0 190Q70 150 140 180T300 170V215H0Z'),Rr(38,175,224,40),Rr(92,148,116,27),Pp('M98 148Q150 30 202 148Z'),Rr(143,72,14,18),Pp('M141 72a9 9 0 0 1 18 0Z'),Rr(226,82,30,133),Rr(222,70,38,14),Rr(0,215,300,85),...[60,100,190].map(x=>Pp(`M${x} 215v-18a8 8 0 0 1 16 0v18Z`))]},
+{id:'lon',g:1,en:['London','Elizabeth Tower'],zh:['伦敦','伊丽莎白塔（大本钟）'],d:()=>[...sky(),Rr(10,160,100,55),Rr(170,150,120,65),Rr(118,120,44,95),Rr(114,80,52,42),Cc(140,101,15),Rr(122,58,36,22),Pp('M122 58l18-36 18 36Z'),Rr(0,215,300,85),Rr(30,228,96,46,8),...[44,72,100].map(x=>Rr(x,236,20,14,2)),Cc(52,276,9),Cc(106,276,9)]},
+{id:'la',g:1,en:['Los Angeles','Palms and hills'],zh:['洛杉矶','棕榈与山丘'],d:()=>[Rr(0,0,300,215),Cc(150,170,40),Pp('M0 180Q60 120 130 160T300 140V215H0Z'),Pp('M0 205Q100 170 300 200V215H0Z'),Rr(0,215,300,85),Pp('M110 300L140 215h20l30 85Z'),Rr(146,240,6,16),Rr(148,270,6,18),...palm(50,270,110),...palm(240,262,96),...palm(280,276,70)]},
+{id:'mad',g:1,en:['Madrid','Puerta de Alcalá'],zh:['马德里','阿尔卡拉门'],d:()=>[...sky(),Rr(30,118,240,97),Pp('M120 118l30-26 30 26Z'),Rr(26,110,248,10),...[100,160].map(x=>Pp(`M${x} 215v-50a20 20 0 0 1 40 0v50Z`)),Pp('M135 215v-62a15 15 0 0 1 30 0v62Z'),Rr(44,160,30,55),Rr(226,160,30,55),Rr(0,215,300,85),...[40,90,210,260].map(x=>Cc(x,250,10))]},
+{id:'paris',g:1,en:['Paris','Eiffel Tower'],zh:['巴黎','埃菲尔铁塔'],d:()=>[...sky(),Pp('M104 262L144 58h12l40 204h-26l-12-42q-8-14-16 0l-12 42Z'),Rr(116,188,68,9),Rr(132,130,36,7),Pp('M146 58l4-28 4 28Z'),Rr(0,215,300,85),Rr(0,262,300,38),...tree(30,225,22),...tree(272,225,22)]},
+{id:'prg',g:1,en:['Prague','Old Town towers'],zh:['布拉格','老城塔楼'],d:()=>[...sky(),Rr(70,120,160,75),Rr(88,100,36,95),Rr(176,100,36,95),Pp('M84 100l22-50 22 50Z'),Pp('M172 100l22-50 22 50Z'),Pp('M130 120l20-24 20 24Z'),Rr(0,195,300,105),Pp('M0 220H300V244'+'a25 25 0 0 0-50 0'.repeat(6)+'Z'),Rr(0,268,300,32)]},
+{id:'syd',g:1,en:['Sydney','Opera House and Harbour Bridge'],zh:['悉尼','歌剧院与海港大桥'],d:()=>[...sky(),Pp('M150 150Q225 60 300 150h-14Q225 82 164 150Z'),Rr(150,150,150,8),Rr(150,130,14,30),Rr(286,130,14,30),Rr(0,190,300,110),Rr(20,206,150,24),Pp('M40 206Q48 160 80 150Q66 176 72 206Z'),Pp('M70 206Q84 148 122 138Q104 170 110 206Z'),Pp('M108 206Q120 166 152 160Q138 182 144 206Z'),Pp('M0 250Q75 240 150 250T300 250V262Q225 252 150 262T0 262Z')]},
+{id:'tlv',g:1,en:['Tel Aviv','Jaffa Clock Tower'],zh:['特拉维夫','雅法钟楼'],d:()=>[...sky(),Rr(0,200,300,50),Rr(0,250,300,50),Rr(150,92,40,108),Cc(170,118,13),Rr(146,82,48,12),Pp('M154 82q16-26 32 0Z'),Pp('M0 220Q75 210 150 220T300 220V230Q225 220 150 230T0 230Z'),Pp('M40 260q30-22 60 0Z'),Rr(68,260,4,30),...palm(250,280,90)]},
+{id:'tul',g:1,en:['Tulsa','Art Deco tower'],zh:['塔尔萨','装饰艺术风格塔楼'],d:()=>[...sky(),Pp('M0 185Q80 160 150 178T300 170V215H0Z'),Rr(20,150,60,65),Rr(220,140,60,75),Pp('M112 215V110h8V90h8V66h8V44h28v22h8v24h8v20h8v105Z'),...[124,140,156,172].map(x=>Rr(x,120,6,95)),Rr(0,215,300,85),Pp('M0 255Q75 245 150 255T300 255V270Q225 260 150 270T0 270Z')]},
+{id:'dc',g:1,en:['Washington, DC','U.S. Capitol'],zh:['华盛顿特区','美国国会大厦'],d:()=>[...sky(),Rr(36,120,6,95),Pp('M36 120l3-12 3 12Z'),Rr(60,168,180,47),Rr(110,150,80,18),...[118,134,150,166].map(x=>Rr(x,168,8,47)),Rr(118,124,64,26),Pp('M114 124a36 36 0 0 1 72 0Z'),Rr(146,80,8,10),Pp('M146 80l4-10 4 10Z'),Rr(0,215,300,85),Rr(110,215,80,85),...tree(30,232,20),...tree(272,232,20)]}
+];
+const sitePic=(st,tap)=>{const f=S.grids['col_'+st.id]||{};return `<svg class="cs" viewBox="0 0 300 300" role="img" aria-label="${esc(st[S.lang][1])}">${st.d().map(([t,at],i)=>`<${t} ${tap?`data-a="fill" data-v="${i}" `:''}${at} fill="${f[i]||'#fff'}"/>`).join('')}</svg>`};
+
+/* backup and copy */
+const inWecom=/wxwork|MicroMessenger/i.test(navigator.userAgent);
+const b64e=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const b64d=str=>new TextDecoder().decode(Uint8Array.from(atob(str),c=>c.charCodeAt(0)));
+function copyText(t,el){
+  const manual=()=>{if(el){el.value=t;el.focus();el.select()}toast('tCopyManual')};
+  const legacy=()=>{try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();ok?toast('tCopied'):manual()}catch(e){manual()}};
+  try{navigator.clipboard.writeText(t).then(()=>toast('tCopied'),legacy)}catch(e){legacy()}
+}
+const journalText=()=>S.journal.map(e=>`${e.title} — ${new Date(e.ts).toLocaleString(L('locale'),{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}\n`+e.lines.map(l=>`${l.q}\n${l.a}`).join('\n')).join('\n\n');
+
+const YP=[{"k": "mountain", "en": ["Mountain", "Stand tall, feet grounded, arms relaxed."], "zh": ["山式", "站直，双脚踩稳，双臂放松。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"4.8\" d=\"M28.4 164 H191.6\"/><path class=\"yb\" stroke-width=\"8.8\" d=\"M109.8 69.0 L108.3 90.0 L107.6 108.9\"/><path class=\"yb\" stroke-width=\"8.8\" d=\"M109.8 105.0 L109.3 133.0 L109.3 160.0 L118.3 160.0\"/><path class=\"yt\" stroke-width=\"12.7\" d=\"M109.8 105.0 Q109.8 87.0 109.8 69.0\"/><path class=\"yt\" stroke-width=\"7.2\" d=\"M109.8 69.0 L109.8 54.0\"/><path class=\"yf\" stroke-width=\"8.8\" d=\"M109.8 105.0 L110.2 133.0 L110.2 160.0 L119.2 160.0\"/><path class=\"yf\" stroke-width=\"8.8\" d=\"M109.8 69.0 L111.2 90.0 L111.9 108.9\"/><circle class=\"yh\" cx=\"109.8\" cy=\"54.0\" r=\"8.0\"/>", "vb": "22.4 33.0 175.2 137.0"}, {"k": "salute", "en": ["Upward salute", "Reach both arms up and lengthen."], "zh": ["上举式", "双臂上举，向上延展。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"5.3\" d=\"M18.3 164 H201.7\"/><path class=\"yb\" stroke-width=\"9.8\" d=\"M110.8 69.0 L107.9 48.2 L105.2 29.4\"/><path class=\"yb\" stroke-width=\"9.8\" d=\"M110.8 105.0 L110.3 133.0 L110.3 160.0 L119.3 160.0\"/><path class=\"yt\" stroke-width=\"14.2\" d=\"M110.8 105.0 Q110.8 87.0 110.8 69.0\"/><path class=\"yt\" stroke-width=\"8.0\" d=\"M110.8 69.0 L108.7 54.2\"/><path class=\"yf\" stroke-width=\"9.8\" d=\"M110.8 105.0 L111.3 133.0 L111.3 160.0 L120.3 160.0\"/><path class=\"yf\" stroke-width=\"9.8\" d=\"M110.8 69.0 L113.0 48.1 L115.0 29.2\"/><circle class=\"yh\" cx=\"108.7\" cy=\"54.2\" r=\"8.9\"/>", "vb": "12.3 17.2 195.4 152.8"}, {"k": "fold", "en": ["Halfway fold", "Hinge at the hips, back flat."], "zh": ["半前屈", "从髋部前屈，背部平直。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M116.2 111.3 L115.4 132.2 L114.8 151.2\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M80.7 105.0 L80.7 133.0 L80.7 160.0 L89.7 160.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M80.7 105.0 Q98.5 108.2 116.2 111.3\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M116.2 111.3 L130.3 116.4\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M80.7 105.0 L81.7 133.0 L81.7 160.0 L90.7 160.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M116.2 111.3 L114.0 132.1 L112.0 151.0\"/><circle class=\"yh\" cx=\"130.3\" cy=\"116.4\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "chair", "en": ["Chair", "Sit back as if into a chair, arms up."], "zh": ["幻椅式", "像坐椅子一样下蹲，双臂上举。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"4.7\" d=\"M30.4 164 H189.7\"/><path class=\"yb\" stroke-width=\"8.6\" d=\"M108.7 84.4 L117.6 65.3 L125.6 48.1\"/><path class=\"yb\" stroke-width=\"8.6\" d=\"M90.7 115.5 L113.6 131.6 L106.6 157.7 L115.3 160.0\"/><path class=\"yt\" stroke-width=\"12.5\" d=\"M90.7 115.5 Q99.7 100.0 108.7 84.4\"/><path class=\"yt\" stroke-width=\"7.0\" d=\"M108.7 84.4 L115.0 70.8\"/><path class=\"yf\" stroke-width=\"8.6\" d=\"M90.7 115.5 L114.7 130.0 L108.6 156.3 L117.4 158.3\"/><path class=\"yf\" stroke-width=\"8.6\" d=\"M108.7 84.4 L119.5 66.4 L129.3 50.1\"/><circle class=\"yh\" cx=\"115.0\" cy=\"70.8\" r=\"7.8\"/>", "vb": "24.4 36.1 171.3 133.9"}, {"k": "war1", "en": ["Warrior I", "Lunge forward, back leg strong, arms up."], "zh": ["战士一式", "向前弓步，后腿有力，双臂上举。"], "sides": true, "svg": "<path class=\"ym\" stroke-width=\"4.7\" d=\"M29.0 164 H191.1\"/><path class=\"yb\" stroke-width=\"8.7\" d=\"M113.2 85.8 L111.0 64.9 L109.0 46.0\"/><path class=\"yb\" stroke-width=\"8.7\" d=\"M114.4 121.8 L91.2 137.4 L68.8 152.5 L73.9 160.0\"/><path class=\"yt\" stroke-width=\"12.7\" d=\"M114.4 121.8 Q113.8 103.8 113.2 85.8\"/><path class=\"yt\" stroke-width=\"7.1\" d=\"M113.2 85.8 L113.2 70.8\"/><path class=\"yf\" stroke-width=\"8.7\" d=\"M114.4 121.8 L142.2 125.7 L142.2 152.7 L151.2 152.7\"/><path class=\"yf\" stroke-width=\"8.7\" d=\"M113.2 85.8 L114.6 64.9 L116.0 45.9\"/><circle class=\"yh\" cx=\"113.2\" cy=\"70.8\" r=\"7.9\"/>", "vb": "23.0 33.9 174.1 136.1"}, {"k": "war2", "en": ["Warrior II", "Bend the front knee, reach arms wide."], "zh": ["战士二式", "前膝弯曲，双臂向两侧伸展。"], "sides": true, "svg": "<path class=\"ym\" stroke-width=\"4.2\" d=\"M39.3 164 H180.8\"/><path class=\"yb\" stroke-width=\"7.7\" d=\"M112.8 85.8 L91.8 85.8 L72.8 85.8\"/><path class=\"yb\" stroke-width=\"7.7\" d=\"M112.8 121.8 L89.6 137.4 L67.2 152.5 L72.2 160.0\"/><path class=\"yt\" stroke-width=\"11.2\" d=\"M112.8 121.8 Q112.8 103.8 112.8 85.8\"/><path class=\"yt\" stroke-width=\"6.3\" d=\"M112.8 85.8 L115.4 71.0\"/><path class=\"yf\" stroke-width=\"7.7\" d=\"M112.8 121.8 L140.5 125.7 L140.5 152.7 L149.5 152.7\"/><path class=\"yf\" stroke-width=\"7.7\" d=\"M112.8 85.8 L133.8 85.8 L152.8 85.8\"/><circle class=\"yh\" cx=\"115.4\" cy=\"71.0\" r=\"7.0\"/>", "vb": "33.3 50.0 153.5 120.0"}, {"k": "triangle", "en": ["Triangle", "Legs wide, one hand down, one up."], "zh": ["三角式", "双腿分开，一手向下一手向上。"], "sides": true, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M129.0 114.7 L129.0 93.7 L129.0 74.7\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M93.8 107.2 L80.6 131.9 L67.9 155.8 L75.9 160.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M93.8 107.2 Q111.4 111.0 129.0 114.7\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M129.0 114.7 L143.1 109.6\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M93.8 107.2 L106.0 132.4 L117.9 156.6 L126.0 152.7\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M129.0 114.7 L129.0 135.7 L129.0 154.7\"/><circle class=\"yh\" cx=\"143.1\" cy=\"109.6\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "tree", "en": ["Tree", "Foot to calf or thigh, never the knee."], "zh": ["树式", "脚放小腿或大腿内侧，避开膝盖。"], "sides": true, "svg": "<path class=\"ym\" stroke-width=\"5.3\" d=\"M18.4 164 H201.6\"/><path class=\"yb\" stroke-width=\"9.8\" d=\"M102.6 69.0 L99.7 48.2 L97.1 29.4\"/><path class=\"yb\" stroke-width=\"9.8\" d=\"M102.6 105.0 L102.1 133.0 L102.1 160.0 L111.1 160.0\"/><path class=\"yt\" stroke-width=\"14.2\" d=\"M102.6 105.0 Q102.6 87.0 102.6 69.0\"/><path class=\"yt\" stroke-width=\"8.0\" d=\"M102.6 69.0 L102.6 54.0\"/><path class=\"yf\" stroke-width=\"9.8\" d=\"M102.6 105.0 L126.4 119.8 L101.0 129.1 L101.0 129.1\"/><path class=\"yf\" stroke-width=\"9.8\" d=\"M102.6 69.0 L105.5 48.2 L108.2 29.4\"/><circle class=\"yh\" cx=\"102.6\" cy=\"54.0\" r=\"8.9\"/>", "vb": "12.4 17.4 195.2 152.6"}, {"k": "lunge", "en": ["Low lunge", "Back knee down, lift your chest."], "zh": ["低弓步", "后膝着地，挺起胸口。"], "sides": true, "svg": "<path class=\"ym\" stroke-width=\"4.5\" d=\"M34.3 164 H185.6\"/><path class=\"yb\" stroke-width=\"8.2\" d=\"M116.3 94.3 L115.5 73.3 L114.9 54.3\"/><path class=\"yb\" stroke-width=\"8.2\" d=\"M112.5 130.1 L97.7 153.8 L70.7 153.8 L70.7 153.8\"/><path class=\"yt\" stroke-width=\"11.9\" d=\"M112.5 130.1 Q114.4 112.2 116.3 94.3\"/><path class=\"yt\" stroke-width=\"6.7\" d=\"M116.3 94.3 L116.3 79.3\"/><path class=\"yf\" stroke-width=\"8.2\" d=\"M112.5 130.1 L140.3 133.0 L140.3 160.0 L149.3 160.0\"/><path class=\"yf\" stroke-width=\"8.2\" d=\"M116.3 94.3 L119.9 73.6 L123.2 54.9\"/><circle class=\"yh\" cx=\"116.3\" cy=\"79.3\" r=\"7.4\"/>", "vb": "28.3 42.3 163.3 127.7"}, {"k": "dog", "en": ["Downward dog", "Hips high, press the floor away."], "zh": ["下犬式", "臀部抬高，双手推地。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M122.2 129.4 L138.7 142.3 L153.7 154.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M93.8 107.2 L79.0 131.0 L64.7 153.9 L72.3 158.6\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M93.8 107.2 Q108.0 118.3 122.2 129.4\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M122.2 129.4 L131.8 140.9\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M93.8 107.2 L80.7 131.9 L68.0 155.8 L75.9 160.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M122.2 129.4 L139.6 141.1 L155.3 151.7\"/><circle class=\"yh\" cx=\"131.8\" cy=\"140.9\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "plank", "en": ["Plank", "One straight line, head to heels."], "zh": ["平板式", "从头到脚跟成一直线。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M139.9 120.0 L140.6 141.0 L141.3 160.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M107.0 134.7 L81.4 146.1 L56.7 157.0 L56.7 157.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M107.0 134.7 Q123.5 127.3 139.9 120.0\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M139.9 120.0 L154.3 115.9\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M107.0 134.7 L81.4 146.1 L56.7 157.0 L56.7 157.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M139.9 120.0 L139.1 141.0 L138.5 160.0\"/><circle class=\"yh\" cx=\"154.3\" cy=\"115.9\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "cobra", "en": ["Cobra", "Hips down, gently lift your chest."], "zh": ["眼镜蛇式", "髋部贴地，轻轻抬起胸口。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M137.9 126.1 L126.8 143.9 L136.9 160.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M118.8 156.6 L90.9 157.6 L63.9 157.6 L63.9 157.6\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M118.8 156.6 Q123.3 138.2 137.9 126.1\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M137.9 126.1 L147.1 114.3\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M118.8 156.6 L90.9 155.6 L63.9 155.6 L63.9 155.6\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M137.9 126.1 L128.7 145.0 L140.4 159.9\"/><circle class=\"yh\" cx=\"147.1\" cy=\"114.3\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "child", "en": ["Child’s pose", "Sit back on heels, forehead down."], "zh": ["婴儿式", "臀部坐向脚跟，额头着地。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M114.8 144.0 L135.5 147.6 L154.4 148.9\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M80.0 134.6 L94.0 158.9 L67.1 157.9 L67.1 157.9\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M80.0 134.6 Q99.7 130.6 114.8 144.0\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M114.8 144.0 L128.1 151.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M80.0 134.6 L92.3 159.8 L65.3 159.8 L65.3 159.8\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M114.8 144.0 L135.7 146.2 L154.7 146.8\"/><circle class=\"yh\" cx=\"128.1\" cy=\"151.0\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "cat", "en": ["Cat", "On all fours, round your back up."], "zh": ["猫式", "四肢着地，背部向上拱起。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M133.7 120.0 L134.5 141.0 L134.5 160.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M97.7 120.0 L98.7 148.0 L71.7 148.0 L71.7 148.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M97.7 120.0 Q115.7 110.0 133.7 120.0\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M133.7 120.0 L141.2 133.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M97.7 120.0 L96.8 148.0 L69.8 148.0 L69.8 148.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M133.7 120.0 L133.0 141.0 L133.0 160.0\"/><circle class=\"yh\" cx=\"141.2\" cy=\"133.0\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "cow", "en": ["Cow", "Drop your belly, lift your gaze."], "zh": ["牛式", "腹部下沉，目光向上。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M131.7 120.0 L132.5 141.0 L132.5 160.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M95.7 120.0 L96.7 148.0 L69.7 148.0 L69.7 148.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M95.7 120.0 Q113.7 128.0 131.7 120.0\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M131.7 120.0 L143.2 110.4\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M95.7 120.0 L94.8 148.0 L67.8 148.0 L67.8 148.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M131.7 120.0 L131.0 141.0 L131.0 160.0\"/><circle class=\"yh\" cx=\"143.2\" cy=\"110.4\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "seatfold", "en": ["Seated fold", "Legs long, fold forward gently."], "zh": ["坐姿前屈", "双腿伸直，轻轻向前屈。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M102.7 134.5 L123.7 133.8 L142.7 133.1\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M77.3 160 L105.3 160.0 L132.3 160.0 L132.3 160.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M77.3 160 Q88.6 145.8 102.7 134.5\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M102.7 134.5 L115.7 127.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M77.3 160 L105.3 160.0 L132.3 160.0 L132.3 160.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M102.7 134.5 L123.7 135.3 L142.7 135.3\"/><circle class=\"yh\" cx=\"115.7\" cy=\"127.0\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "easy", "en": ["Easy seat", "Sit cross-legged, spine tall."], "zh": ["简易坐", "盘腿坐，挺直脊柱。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M100.1 112.1 L108.0 131.6 L126.7 134.9\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M100.1 148.1 L127.7 153.0 L101.6 160.0 L101.6 160.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M100.1 148.1 Q100.1 130.1 100.1 112.1\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M100.1 112.1 L100.6 97.2\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M100.1 148.1 L128.0 150.1 L102.3 158.4 L102.3 158.4\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M100.1 112.1 L109.9 130.7 L128.4 135.3\"/><circle class=\"yh\" cx=\"100.6\" cy=\"97.2\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "bridge", "en": ["Bridge", "Feet down, lift your hips."], "zh": ["桥式", "双脚踩地，抬起臀部。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M86.1 151.0 L106.9 153.9 L125.9 153.9\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M116.6 131.9 L142.9 122.3 L146.7 149.1 L155.6 147.8\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M116.6 131.9 Q101.3 141.4 86.1 151.0\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M86.1 151.0 L71.1 151.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M116.6 131.9 L143.5 124.2 L149.1 150.6 L157.9 148.7\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M86.1 151.0 L106.6 155.4 L125.6 156.0\"/><circle class=\"yh\" cx=\"71.1\" cy=\"151.0\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}, {"k": "wall", "en": ["Legs up the wall", "Lie back, rest legs up the wall."], "zh": ["靠墙抬腿", "仰卧，双腿靠墙抬起。"], "sides": false, "svg": "<path class=\"yw\" stroke-width=\"3.0\" d=\"M169.8 40 V164\"/><path class=\"ym\" stroke-width=\"4.5\" d=\"M41.9 164 H196.2\"/><path class=\"yb\" stroke-width=\"8.3\" d=\"M110.8 143.3 L91.0 150.5 L74.6 160.0\"/><path class=\"yb\" stroke-width=\"8.3\" d=\"M146.8 143.3 L147.8 115.3 L147.8 88.3 L147.8 88.3\"/><path class=\"yt\" stroke-width=\"12.1\" d=\"M146.8 143.3 Q128.8 143.3 110.8 143.3\"/><path class=\"yt\" stroke-width=\"6.8\" d=\"M110.8 143.3 L95.8 143.3\"/><path class=\"yf\" stroke-width=\"8.3\" d=\"M146.8 143.3 L145.8 115.3 L145.8 88.3 L145.8 88.3\"/><path class=\"yf\" stroke-width=\"8.3\" d=\"M110.8 143.3 L90.1 147.0 L72.2 153.5\"/><circle class=\"yh\" cx=\"95.8\" cy=\"143.3\" r=\"7.6\"/>", "vb": "35.9 40 166.3 130"}, {"k": "rest", "en": ["Rest", "Lie still and let everything go."], "zh": ["休息式", "静静躺下，放下一切。"], "sides": false, "svg": "<path class=\"ym\" stroke-width=\"3.8\" d=\"M46.0 164 H174.0\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M76.5 151.0 L97.4 153.2 L116.4 153.9\"/><path class=\"yb\" stroke-width=\"7.0\" d=\"M112.5 151.0 L140.5 151.0 L167.5 151.0 L167.5 151.0\"/><path class=\"yt\" stroke-width=\"10.2\" d=\"M112.5 151.0 Q94.5 151.0 76.5 151.0\"/><path class=\"yt\" stroke-width=\"5.7\" d=\"M76.5 151.0 L61.5 151.0\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M112.5 151.0 L140.5 152.0 L167.5 152.9 L167.5 152.9\"/><path class=\"yf\" stroke-width=\"7.0\" d=\"M76.5 151.0 L97.2 154.6 L116.1 156.0\"/><circle class=\"yh\" cx=\"61.5\" cy=\"151.0\" r=\"6.4\"/>", "vb": "40.0 60.5 140 109.5"}];
+let ypose=null;
+const ysvg=p=>`<svg class="ys" viewBox="${p.vb}" role="img" aria-label="${esc(p[S.lang][0])}">${p.svg}</svg>`;
+
+/* calm space photos (IndexedDB, this device only) */
+let PHOTOS=Array(6).fill(null),phSlot=0,pvOne=null;
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('qilinWellbeing',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+async function phLoad(){try{const db=await idb();const v=await new Promise(r=>{const q=db.transaction('photos').objectStore('photos').get('all');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
+  if(Array.isArray(v))PHOTOS=[0,1,2,3,4,5].map(i=>v[i]&&typeof v[i].src==='string'&&v[i].src.startsWith('data:image/')?v[i]:null)}catch(e){}
+  if(view==='act'&&arg==='space'){keep=true;render()}}
+async function phSave(){try{const db=await idb();db.transaction('photos','readwrite').objectStore('photos').put(PHOTOS,'all')}catch(e){}}
+const phInput=document.createElement('input');phInput.type='file';phInput.accept='image/*';phInput.hidden=true;$('#ph').appendChild(phInput);
+const readPhoto=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const sc=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+phInput.addEventListener('change',async()=>{const f=phInput.files&&phInput.files[0];phInput.value='';if(!f)return;
+  try{const src=await readPhoto(f);const first=!PHOTOS.some(Boolean);PHOTOS[phSlot]={src,tag:PHOTOS[phSlot]?PHOTOS[phSlot].tag:null};phSave();if(first)markDone('space');toast('tPhoto');$('#sh').hidden=true;keep=true;render()}
+  catch(e){toast('tPhotoErr')}});
+function phSheet(){const p=PHOTOS[phSlot];
+  $('#sh').setAttribute('aria-label',L('phTagQ'));
+  $('#shc').innerHTML=`<h3>${L('phTagQ')}</h3><div class="picks" style="margin-top:10px">${L('phTags').map((t,k)=>`<button data-a="phtag" data-v="${k}" aria-pressed="${p.tag===k}">${t}</button>`).join('')}</div>
+  <div class="foot"><button class="btn blk" data-a="phrep">${L('phReplace')}</button><button class="btn o blk" data-a="phdel">${L('phRemove')}</button><button class="btn o blk" data-a="close" style="border:0">${L('close')}</button></div>`;
+  $('#sh').hidden=false}
+function phView(){let el=$('#pv');if(!el){el=document.createElement('div');el.id='pv';$('#ph').appendChild(el)}
+  const list=PHOTOS.filter(Boolean),n=list.length;if(!n){el.remove();return}
+  el.innerHTML=(pvOne!==null&&list[pvOne]?`<img class="one" data-a="pone" data-v="-1" src="${list[pvOne].src}" alt="">`
+   :`<div class="pvg n${n}" style="grid-template-rows:repeat(${n===2||n===3?n:Math.ceil(n/2)},minmax(0,1fr))">${list.map((p,i)=>`<img data-a="pone" data-v="${i}" src="${p.src}" alt="">`).join('')}</div>`)
+   +`<button class="pvx" data-a="phclose" aria-label="${L('close')}">×</button>`}
+
+/* focus timer */
+let F={id:null};
+const mmss=s=>pad(Math.floor(s/60))+':'+pad(s%60);
+function fInit(a){F={id:a.id,mins:a.mins,total:a.mins*60,left:a.mins*60,phase:'work',run:false}}
+function fDraw(){if(!$('#fr'))return;$('#ft').textContent=mmss(F.left);$('#fr').style.setProperty('--p',100*(1-F.left/F.total));
+  $('#fl').textContent=F.phase==='work'?L('fFocus'):F.phase==='break'?L('fBreak'):'';
+  $('#fg').textContent=F.run?L('fPause'):F.phase==='prebreak'?L('fStartBreak'):F.left<F.total?L('fResume'):L('fStart')}
+function fGo(){
+  if(F.run){stop();F.run=false;fDraw();return}
+  if(F.phase==='prebreak'){F.phase='break';F.total=F.left=300}
+  F.run=true;const end=Date.now()+F.left*1000;
+  const id=setInterval(()=>{F.left=Math.max(0,Math.round((end-Date.now())/1000));
+    if(F.left===0){stop();F.run=false;
+      if(F.phase==='work'){markDone(F.id);toast('tFocus');F.phase='prebreak';F.total=F.left=300;fDraw();$('#fl').textContent=L('fBreakT');return}
+      F.phase='work';F.total=F.left=F.mins*60;fDraw();$('#fl').textContent=L('fBreakDone');return}
+    fDraw()},250);timers.push(id);fDraw()}
+
+/* breathing */
+const DUR=[[4,1],[4,1],[4,.55],[4,.55]];
+function breathe(){
+  if(timers.length){stop();$('#bb').textContent=L('startB');$('#bl').textContent=L('paused');$('#bc').textContent='';return}
+  let i=0,cyc=0;const orb=$('#orb');$('#bb').textContent=L('stop');
+  const phase=()=>{const[s,sc]=DUR[i];$('#bl').textContent=L('phases')[i];orb.style.transitionDuration=s+'s';orb.style.transform=`scale(${sc})`;let r=s;$('#bc').textContent=r;
+    const id=setInterval(()=>{r--;if(r>0){$('#bc').textContent=r;return}clearInterval(id);timers=timers.filter(x=>x!==id);i=(i+1)%4;
+      if(i===0){cyc++;$('#by').textContent=L('roundsN')(cyc);if(cyc>=4){$('#bl').textContent=L('well');$('#bc').textContent='';$('#bb').textContent=L('again');markDone('square');toast('tBreath');return}}
+      phase()},1000);timers.push(id)};
+  phase();
+}
+
+/* symmetry drawing */
+let col='#57068C';
+function initDraw(){
+  const c=$('#cv'),dpr=window.devicePixelRatio||1,w=c.clientWidth;c.width=w*dpr;c.height=w*dpr;
+  const x=c.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';
+  const guides=()=>{x.fillStyle='#fff';x.fillRect(0,0,w,w);x.strokeStyle='#efe8f4';x.lineWidth=1;x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,w);x.moveTo(0,w/2);x.lineTo(w,w/2);x.moveTo(0,0);x.lineTo(w,w);x.moveTo(w,0);x.lineTo(0,w);x.stroke();x.lineWidth=3.5};
+  guides();c._clear=guides;
+  let last=null;const h=w/2;
+  const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left-h,e.clientY-r.top-h]};
+  const TF=[[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,1,1],[-1,1,1],[1,-1,1],[-1,-1,1]];
+  const seg=(a,b)=>{x.strokeStyle=col;for(const[sx,sy,sw]of TF){const f=p=>sw?[p[1]*sx+h,p[0]*sy+h]:[p[0]*sx+h,p[1]*sy+h];const p=f(a),q=f(b);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=pt(e)};
+  c.onpointermove=e=>{if(!last)return;const p=pt(e);seg(last,p);last=p};
+  c.onpointerup=c.onpointercancel=()=>{last=null};
+}
+
+/* profile sheet */
+function you(){
+  $('#sh').setAttribute('aria-label',L('aProfile'));
+  $('#shc').innerHTML=`<h3>${L('hi')(esc(S.name))}</h3><p class="note">${L('summary')(S.done.length,S.journal.length,Object.keys(S.moods).length)}</p>
+  <label for="nn">${L('yourName')}</label><input id="nn" value="${esc(S.name)}" maxlength="30">
+  <button class="btn blk" data-a="rename" style="margin-top:10px">${L('saveName')}</button>
+  <h4 class="sitesh">${L('bkT')}</h4><button class="btn o blk" data-a="bkcopy">${L('bkCopy')}</button><textarea id="bkout" rows="2" readonly hidden aria-label="${L('bkCopy')}" style="margin-top:8px;resize:none;font-size:12px"></textarea><p class="donep" style="margin-top:6px">${L('bkHint')}</p>
+  <textarea id="bkin" rows="2" aria-label="${L('bkPaste')}" placeholder="${L('bkPaste')}" style="margin-top:10px;resize:none"></textarea><button class="btn o blk" data-a="bkdo" style="margin-top:8px">${L('bkDo')}</button>
+  <div class="foot"><button class="btn o blk" data-a="wipe">${L('wipe')}</button><button class="btn o blk" data-a="close" style="border:0">${L('close')}</button></div>
+  <p class="donep" style="margin-top:8px">${L('stored')}</p>`;
+  $('#sh').hidden=false;
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+  if(a==='lang'){
+    /* keep anything typed but not yet saved */
+    const typed=[...document.querySelectorAll('#scr textarea')].map(x=>x.value);
+    S.lang=S.lang==='en'?'zh':'en';save();applyLang();
+    if(view==='act'&&byId(arg).type==='breathe'&&timers.length){/* restart labels cleanly */}
+    keep=true;render();document.querySelectorAll('#scr textarea').forEach((x,i)=>{if(typed[i])x.value=typed[i]});
+    if(!$('#sh').hidden)you();
+  }
+  else if(a==='tab')go(v);
+  else if(a==='cat'){cat=v;go('explore')}
+  else if(a==='open'){if(v==='color')pic=null;if(v==='yoga')ypose=null;if(v==='words')wpid=null;go('act',v)}
+  else if(a==='back')go('explore');
+  else if(a==='mood'){S.moods[dkey()]=+v;save();keep=true;render();toast('tCheck')}
+  else if(a==='breathe')breathe();
+  else if(a==='fgo')fGo();
+  else if(a==='ypose'){ypose=v===''?null:+v;render()}
+  else if(a==='ystep'){ypose=Math.max(0,Math.min(YP.length-1,ypose+(+v)));render()}
+  else if(a==='bkcopy'){const o=$('#bkout'),c='QW1:'+b64e(JSON.stringify(S));o.value=c;o.hidden=false;copyText(c,o)}
+  else if(a==='jcopy')copyText(journalText());
+  else if(a==='bkdo'){try{const c=$('#bkin').value.trim().replace(/^QW1:/,''),d=JSON.parse(b64d(c));
+      if(!d||typeof d!=='object'||!Array.isArray(d.journal)||typeof d.moods!=='object')throw 0;
+      S=Object.assign(fresh(),d);save();$('#sh').hidden=true;$('#onb').hidden=!!S.name;applyLang();keep=true;render();toast('tRestored')}
+    catch(e){toast('tBadCode')}}
+  else if(a==='phslot'){phSlot=+v;if(PHOTOS[phSlot])phSheet();else phInput.click()}
+  else if(a==='phrep')phInput.click();
+  else if(a==='phdel'){PHOTOS[phSlot]=null;phSave();$('#sh').hidden=true;keep=true;render()}
+  else if(a==='phtag'){PHOTOS[phSlot].tag=PHOTOS[phSlot].tag===+v?null:+v;phSave();$('#sh').hidden=true;keep=true;render()}
+  else if(a==='phview'){pvOne=null;phView()}
+  else if(a==='pone'){pvOne=+v<0?null:+v;phView()}
+  else if(a==='phclose'){const el=$('#pv');if(el)el.remove()}
+  else if(a==='pic'){pic=v||null;render()}
+  else if(a==='wpz'){wpid=v||null;render()}
+  else if(a==='wreset'){S.grids[wsKey(wpid)]=[];save();render()}
+  else if(a==='wnext'){const i=WP.findIndex(p=>p.id===wpid),nx=WP.slice(i+1).concat(WP.slice(0,i)).find(p=>(S.grids[wsKey(p.id)]||[]).length<p[S.lang].w.length);wpid=nx?nx.id:null;render()}
+  else if(a==='ccol'){ccol=v;document.querySelectorAll('.pal [data-a=ccol]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(a==='fill'){const k='col_'+pic,f=S.grids[k]||{};f[v]=ccol;S.grids[k]=f;save();t.setAttribute('fill',ccol)}
+  else if(a==='cclr'){S.grids['col_'+pic]={};save();keep=true;render()}
+  else if(a==='frs'){stop();fInit(byId(arg));fDraw()}
+  else if(a==='vent'){const v=$('#vt');if(!v.value.trim()){toast('tWrite');return}v.classList.add('go');setTimeout(()=>{v.value='';v.classList.remove('go');markDone(arg);toast('tVent')},900)}
+  else if(a==='done'){markDone(arg);toast('tTried');keep=true;render()}
+  else if(a==='timer'){if(t.disabled)return;let r=+v;t.disabled=true;t.textContent=L('secs')(r);const id=setInterval(()=>{r--;if(r>0)t.textContent=L('secs')(r);else{clearInterval(id);t.textContent=L('doneTick')}},1000);timers.push(id)}
+  else if(a==='savej'){
+    const act=byId(arg);
+    const lines=[...document.querySelectorAll('#scr [data-q]')].map(el=>({q:el.dataset.q,a:el.value.trim()})).filter(l=>l.a);
+    if(act.type==='pick'){const sel=S.grids[act.id]||[];if(sel.length)lines.unshift({q:L('myValues'),a:sel.map(i=>act.opts[i]).join(S.lang==='zh'?'、':', ')})}
+    if(!lines.length){toast('tWrite');return}
+    S.journal.push({id:Date.now().toString(36),ts:Date.now(),title:act.t,lines});markDone(act.id);toast('tSaved');go('journal')}
+  else if(a==='pick'){const s=S.grids[arg]||[],n=+v,i=s.indexOf(n);if(i>=0)s.splice(i,1);else if(s.length<3)s.push(n);else{toast('tThree');return}S.grids[arg]=s;save();t.setAttribute('aria-pressed',s.includes(n))}
+  else if(a==='cell'){const g=S.grids[arg]||[],n=+v,i=g.indexOf(n);if(i>=0)g.splice(i,1);else g.push(n);S.grids[arg]=g;save();t.setAttribute('aria-pressed',g.includes(n));const b=bingo(g);if(b&&!$('#bg').textContent){markDone(arg);toast('tBingo')}$('#bg').textContent=b?L('bingo'):''}
+  else if(a==='chk'){const c=S.checks[arg]||[],n=+v,i=c.indexOf(n);if(i>=0)c.splice(i,1);else c.push(n);S.checks[arg]=c;save();t.setAttribute('aria-pressed',c.includes(n))}
+  else if(a==='reset'){S.checks[arg]=[];save();keep=true;render()}
+  else if(a==='col'){col=v;document.querySelectorAll('.pal [data-a=col]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(a==='clr')$('#cv')._clear();
+  else if(a==='del'){if(t.dataset.sure){S.journal=S.journal.filter(j=>j.id!==v);save();keep=true;render();toast('tDel')}else{t.dataset.sure=1;t.textContent=L('delSure')}}
+  else if(a==='you')you();
+  else if(a==='close')$('#sh').hidden=true;
+  else if(a==='rename'){const n=$('#nn').value.trim();if(n){S.name=n;save();$('#sh').hidden=true;keep=true;render();toast('tName')}}
+  else if(a==='wipe'){if(t.dataset.sure){const lang=S.lang;S=fresh();S.lang=lang;save();PHOTOS=Array(6).fill(null);phSave();$('#sh').hidden=true;$('#onb').hidden=false;render()}else{t.dataset.sure=1;t.textContent=L('wipeSure')}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'&&t.closest('.step')){t.style.height='44px';if(t.scrollHeight>t.clientHeight)t.style.height=(t.scrollHeight+3)+'px'}});
+$('#sh').addEventListener('click',e=>{if(e.target.id==='sh')$('#sh').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sh').hidden=true;const el=$('#pv');if(el)el.remove()}});
+$('#of').addEventListener('submit',e=>{e.preventDefault();const n=$('#oname').value.trim();
+  if(!n){$('#oerr').textContent=L('errName');return}
+  if(!$('#ook').checked){$('#oerr').textContent=L('errOk');return}
+  S.name=n;save();go('today');playSplash(L('welcome')(n));setTimeout(()=>{$('#onb').hidden=true},300)});
+
+function playSplash(text){
+  const old=$('#spl');if(old)old.remove();
+  const el=$('#splT').content.firstElementChild.cloneNode(true);
+  el.querySelector('h1').textContent=text;el.querySelector('p').textContent=L('brand');
+  $('#ph').appendChild(el);
+  const hide=()=>{if(el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>el.remove(),650)};
+  el.addEventListener('click',hide);setTimeout(hide,3000);
+}
+applyLang();
+phLoad();
+if(!S.name)$('#onb').hidden=false;
+render();
+playSplash(S.name?L('welcomeBack')(S.name):L('welcome')());
+
+}
+</script>
+</body>
+</html>
