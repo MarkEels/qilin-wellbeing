@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#57068C">
 <title>Qilin Wellbeing</title>
-<meta name="claude:search" content="A phone-style wellbeing app prototype for university students, with a personal calm-space photo board: a daily mood check-in, a library of short self-care experiments (breathing, grounding, journaling prompts, kindness bingo, themed word searches, illustrated beginner yoga poses, safer-drinking tools (drink strength calculator, pace tracker, how to help a friend), detailed coloring pages of NYU sites' landmarks, focus timers, sleep tips) and a private journal with a mood chart. Styled in deep violet with Poppins headings, like a digital activity workbook or self-care journal app. Includes a support page with campus health and urgent help contacts.">
+<meta name="claude:search" content="A phone-style wellbeing app prototype for university students, with a personal calm-space photo board: a daily mood check-in, a library of short self-care experiments (breathing, grounding, journaling prompts, kindness bingo, themed word searches, illustrated beginner yoga poses, calming sounds, a sleep diary, homesickness support, safer-drinking tools (drink strength calculator, pace tracker, how to help a friend), detailed coloring pages of NYU sites' landmarks, focus timers, sleep tips) and a private journal with a mood chart. Styled in deep violet with Poppins headings, like a digital activity workbook or self-care journal app. Includes a support page with campus health and urgent help contacts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -192,6 +192,22 @@ input:focus,textarea:focus{border-color:var(--v)}
 .pal button[aria-pressed=true]{border-color:var(--ink)}
 .pal .btn{width:auto;height:auto;margin-left:auto;padding:8px 14px;font-size:12.5px;border-radius:10px}
 .foot{margin-top:16px;display:grid;gap:8px}
+.snd{display:grid;place-items:center;height:190px;margin-bottom:6px}
+.snr{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.snr i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--vx);opacity:.25}
+.snr i:nth-child(2){inset:18px;opacity:.4}.snr i:nth-child(3){inset:36px;background:var(--v);opacity:1;border:0}
+.snr b{position:relative;color:#fff;font:700 16px Poppins,"PingFang SC",sans-serif}
+.snd.on .snr i:nth-child(1){animation:snp 4s ease-out infinite}.snd.on .snr i:nth-child(2){animation:snp 4s 1.3s ease-out infinite}
+@keyframes snp{0%{transform:scale(.7);opacity:.6}100%{transform:scale(1.15);opacity:0}}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--v);height:32px}
+.hcv{width:100%;height:auto;margin-top:6px;overflow:visible}
+.hpt{cursor:pointer}.hpt circle+circle{fill:var(--card);stroke:var(--vx);stroke-width:3}.hpt.on circle+circle{fill:var(--gold);stroke:var(--gold)}
+.hpt text{font:600 11px Inter,"PingFang SC",sans-serif;fill:var(--mute)}.hpt.on text{fill:var(--ink);font-weight:700}
+.hln{font-size:13.5px;margin-top:4px}.hln b{color:var(--vx);display:block}
+.say small+b{margin-top:2px}
+.chart.sl{position:relative;height:130px}
+.chart.sl span{font:600 10px Inter,sans-serif;color:var(--mute)}
+.chart.sl em{position:absolute;left:0;right:0;border-top:1.5px dashed var(--gold);pointer-events:none}
 .ntl button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
 .ntl i{width:40px;height:40px;border-radius:12px;background:var(--vt);color:var(--vx);display:grid;place-items:center;flex:none}
 .ntl i svg{width:22px;height:22px}.ntl .hot i{background:#a3324a;color:#fff}
@@ -431,7 +447,11 @@ wipe:'Delete all my data',wipeSure:'Tap again — this can’t be undone',close:
 tCheck:'Check-in saved',tTried:'Nice — logged as tried',tWrite:'Write a line or two first',tSaved:'Saved to your journal',tThree:'Three is the limit — untick one',
 tBingo:'Bingo!',tDel:'Entry deleted',tName:'Name updated',
 curve:['Best focus','Bored','Overwhelmed','Pressure →'],aMood:'Mood',aFilter:'Filter',aProfile:'Your profile',aDraw:'Drawing area',aChart:'Mood over the last 14 days',
-langBtn:'中文',ntNorm:'Not drinking is normal too — lots of students don’t.',ntAll:'← All tools',plHint:'Tick them off before you head out.',plDone:'All set. Have a good night.',plPace:'Set my limit →',
+langBtn:'中文',snNames:['Rain','Ocean','Fan','Soft tone'],snDesc:['Steady rainfall','Slow rolling waves','Low, even hum','Warm, gentle chord'],snTimer:'Sleep timer',snOff:'Off',snVol:'Volume',snPlay:'Play',snStop:'Stop',snRem:n=>`Stops in ${n} min`,snNoTimer:'Playing until you stop it',snNote:'Keep the app open. Phones may pause sound when the screen locks.',tNoAudio:'Sound isn’t available here',
+hmCurveT:'Settling in has ups and downs',hmStages:['Excitement','Culture shock','Adjusting','At home'],hmLines:['Everything feels new and exciting.','Small things tire you; you miss home.','Routines form; you find your people.','Life here feels like yours, too.'],hmNote:'Not everyone follows this path. That’s normal.',
+hmWaysT:'Small ways to feel at home',hmWays:['Cook or order a dish from home','Call home at a set time each week','Find a regular spot, like a café','Join one club or activity','Keep one routine from home','Explore a new neighborhood','Put up photos from home','Tell someone how you feel'],
+hmTalkT:'Conversation starters',hmTalkS:'For meeting classmates, in English and Chinese.',hmTalk:'Homesick for weeks and it’s getting heavier? The Health Center can help.',
+slToday:'This morning',slMore:'Sleep better:',slBed:'Went to bed',slWake:'Woke up',slRested:'How rested do you feel?',slR:['Wrecked','Tired','Okay','Good','Great'],slSave:'Save last night',slUpdate:'Update last night',slWeek:'Hours slept · last 7 nights',slAvg:h=>`Average ${h}`,slNights:n=>`${n} night${n===1?'':'s'} logged`,slEmpty:'Log a night to see your week.',slLow:'Under 7 hours on average. Try an earlier lights-out.',slVary:'Bedtimes vary a lot. A steady time helps most.',slGood:'Nice, steady sleep. Keep it up.',tSleep:'Sleep saved',tPickRest:'Pick how rested you feel',ntNorm:'Not drinking is normal too — lots of students don’t.',ntAll:'← All tools',plHint:'Tick them off before you head out.',plDone:'All set. Have a good night.',plPace:'Set my limit →',
 ccCustom:'Or enter your own',ccMl:'Amount (ml)',ccAbv:'Strength (%)',ccG:g=>`${g} g of pure alcohol`,ccUS:n=>`≈ ${n} US standard drinks (14 g each)`,ccCN:n=>`≈ ${n} units of 10 g (used in China)`,ccTip:'Bars often pour more than a standard drink.',
 pcLimit:'My limit tonight',pcOf:l=>`of ${l} drinks`,pcPick:'Had a drink? Tap what it was.',pcWater:'+ Water',pcUndo:'Undo last drink',pcStart:'Set your limit, then log as you go.',pcGood:'Nice pacing. Keep sipping water.',pcNudgeWater:'Water before your next drink.',pcAtLimit:'You’ve hit your limit. Switch to water.',pcFast:'Slow down — your body clears about one standard drink an hour.',pcGrams:g=>`${g} g alcohol so far`,pcSince:(h,m)=>h?`first drink ${h}h ${m}m ago`:m?`first drink ${m} min ago`:'first drink just now',pcReset:'Start a new night',pcNote:'Not a breathalyzer. Never use it to decide whether to drive.',tLogged:'Logged',
 hpFirst:'Their safety comes first. Make the call.',hpSigns:'Any one of these? Call now.',hpWait:'While you wait',hpRec:'Recovery position: on their side, top knee bent, hand under cheek.',hpSleep:'Don’t let them “sleep it off” — alcohol levels can keep rising after the last drink.',
@@ -475,7 +495,11 @@ wipe:'删除我的所有数据',wipeSure:'再点一次——此操作无法撤�
 tCheck:'已记录心情',tTried:'很好——已记录',tWrite:'先写一两句吧',tSaved:'已保存到日记',tThree:'最多三个——先取消一个',
 tBingo:'连成一线！',tDel:'已删除',tName:'称呼已更新',
 curve:['最佳专注','无聊','不堪重负','压力 →'],aMood:'心情',aFilter:'筛选',aProfile:'个人资料',aDraw:'绘画区域',aChart:'最近 14 天的心情',
-langBtn:'EN',ntNorm:'不喝酒也很正常——很多学生都不喝。',ntAll:'← 全部工具',plHint:'出门前逐项打勾。',plDone:'都准备好了，玩得开心。',plPace:'设定上限 →',
+langBtn:'EN',snNames:['雨声','海浪','风扇','柔和音调'],snDesc:['持续的雨声','缓慢起伏的海浪','低沉均匀的嗡嗡声','温暖柔和的和弦'],snTimer:'定时关闭',snOff:'不定时',snVol:'音量',snPlay:'播放',snStop:'停止',snRem:n=>`${n} 分钟后停止`,snNoTimer:'持续播放，直到你停止',snNote:'请保持应用打开。锁屏时手机可能会暂停声音。',tNoAudio:'此处无法播放声音',
+hmCurveT:'适应新环境有起有落',hmStages:['新鲜期','文化冲击','调整期','适应期'],hmLines:['一切都新鲜有趣。','小差异让人疲惫，想念家。','形成日常，找到朋友。','这里也成了你的家。'],hmNote:'不是每个人都这样，这很正常。',
+hmWaysT:'让自己有家的感觉',hmWays:['做或点一道家乡菜','每周固定时间给家里打电话','找一个常去的地方，比如咖啡馆','参加一个社团或活动','保留一个家里的习惯','探索一个新街区','贴上家乡的照片','告诉别人你的感受'],
+hmTalkT:'聊天开场白',hmTalkS:'认识同学时用，中英对照。',hmTalk:'想家持续好几周，而且越来越难受？健康中心可以帮你。',
+slToday:'今天早上',slMore:'睡得更好：',slBed:'上床时间',slWake:'起床时间',slRested:'休息得怎么样？',slR:['很累','疲惫','还行','不错','很好'],slSave:'保存昨晚',slUpdate:'更新昨晚',slWeek:'睡眠时长 · 最近 7 晚',slAvg:h=>`平均 ${h}`,slNights:n=>`已记录 ${n} 晚`,slEmpty:'记录一晚，就能看到一周规律。',slLow:'平均不足 7 小时。试着早点关灯。',slVary:'上床时间波动较大，固定时间最有帮助。',slGood:'睡眠稳定，继续保持。',tSleep:'已保存睡眠',tPickRest:'请选择休息程度',ntNorm:'不喝酒也很正常——很多学生都不喝。',ntAll:'← 全部工具',plHint:'出门前逐项打勾。',plDone:'都准备好了，玩得开心。',plPace:'设定上限 →',
 ccCustom:'或自己输入',ccMl:'容量（毫升）',ccAbv:'度数（%）',ccG:g=>`${g} 克纯酒精`,ccUS:n=>`≈ ${n} 杯美国标准酒（每杯 14 克）`,ccCN:n=>`≈ ${n} 个 10 克单位（中国常用）`,ccTip:'酒吧倒的量常常超过一杯标准酒。',
 pcLimit:'今晚上限',pcOf:l=>`/ ${l} 杯`,pcPick:'喝了一杯？点选是什么酒。',pcWater:'+ 水',pcUndo:'撤销上一杯',pcStart:'先设定上限，再边喝边记。',pcGood:'节奏不错，记得喝水。',pcNudgeWater:'下一杯酒前先喝水。',pcAtLimit:'已到上限，换成水吧。',pcFast:'慢一点——身体大约每小时只能代谢一杯标准酒。',pcGrams:g=>`已摄入 ${g} 克酒精`,pcSince:(h,m)=>h?`第一杯在 ${h} 小时 ${m} 分前`:m?`第一杯在 ${m} 分钟前`:'刚喝第一杯',pcReset:'开始新的夜晚',pcNote:'这不是酒精测试仪，切勿据此判断能否开车。',tLogged:'已记录',
 hpFirst:'安全第一，立即打电话。',hpSigns:'出现任何一项？立即求助。',hpWait:'等待救援时',hpRec:'复原卧位：侧卧，上方膝盖弯曲，手垫在脸颊下。',hpSleep:'不要让他们“睡一觉就好”——停杯后血液酒精浓度还可能继续升高。',
@@ -600,6 +624,15 @@ const A=[
 {id:'nights',cat:'safe',m:5,type:'nights',
  en:{t:'Safer nights',b:'Plan, pace and look after friends.',why:'Small choices on a night out prevent most harm.'},
  zh:{t:'安全夜晚',b:'提前计划、控制节奏、照顾朋友。',why:'出门前和过程中的小选择，能避免大多数伤害。'}},
+{id:'sounds',cat:'rest',m:15,type:'sounds',
+ en:{t:'Calming sounds',b:'Rain, waves, a fan or a soft tone.',why:'Steady sound helps you settle.'},
+ zh:{t:'舒缓声音',b:'雨声、海浪、风扇或柔和音调。',why:'稳定的声音能掩盖噪音，帮你平静下来。'}},
+{id:'home',cat:'connect',m:8,type:'home',
+ en:{t:'Missing home',b:'For homesickness and settling in.',why:'Homesickness is common and usually eases.'},
+ zh:{t:'想家的时候',b:'应对想家和适应新环境。',why:'想家很常见，而且通常会慢慢缓解。'}},
+{id:'sdiary',cat:'rest',m:2,type:'sdiary',
+ en:{t:'Sleep diary',b:'Log your sleep and see your week.',why:'Patterns are easier to fix once you see them.'},
+ zh:{t:'睡眠日记',b:'记录睡眠，查看一周规律。',why:'看见规律，才更容易调整。'}},
 {id:'color',cat:'create',m:10,type:'color',
  en:{t:'Mindful coloring',b:'Color in an NYU site.',why:'Busy hands, calm mind.'},
  zh:{t:'正念涂色',b:'为一个纽约大学地点涂色。',why:'涂色让双手忙碌，让心安静。'}}
@@ -689,6 +722,9 @@ act(){
       <div class="yd">${ysvg(p)}<h3>${esc(p[S.lang][0])}</h3><p>${esc(p[S.lang][1])}</p>${p.sides?`<span class="tag">${L('ySides')}</span>`:''}<button class="btn o" data-a="timer" data-v="30">${L('startS')(30)}</button></div>
       <div class="frow" style="grid-template-columns:1fr 1fr"><button class="btn o" data-a="ystep" data-v="-1" ${ypose===0?'disabled':''}>${L('yPrev')}</button><button class="btn" data-a="ystep" data-v="1" ${ypose===YP.length-1?'disabled':''}>${L('yNext')}</button></div>`}}
   if(a.type==='nights')body=nightsBody();
+  if(a.type==='sounds')body=soundsBody();
+  if(a.type==='home')body=homeBody();
+  if(a.type==='sdiary')body=sleepBody();
   if(a.type==='vent')body=`<textarea id="vt" class="vent" aria-label="${esc(a.t)}" placeholder="${L('ventPh')}"></textarea><button class="btn blk" data-a="vent" style="margin-top:10px">${L('ventBtn')}</button>`;
   if(a.type==='photos'){const n=PHOTOS.filter(Boolean).length;
     return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div>
@@ -696,7 +732,7 @@ act(){
     <div class="phg">${PHOTOS.map((p,i)=>p?`<button class="pht" data-a="phslot" data-v="${i}" aria-label="${L('phTagQ')}"><img src="${p.src}" alt="">${p.tag!=null?`<span>${L('phTags')[p.tag]}</span>`:''}</button>`:`<button class="pht e" data-a="phslot" data-v="${i}"><b>+</b><span>${L('phAdd')}</span></button>`).join('')}</div>
     ${n?`<button class="btn blk" data-a="phview" style="margin-top:12px">${L('phView')}</button>`:''}<p class="donep" style="margin-top:8px">${L('phLocal')}</p>`}
   if(a.type==='vent')return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div><div class="why"><b>${L('why')}</b> ${esc(a.why)}</div>${body}`;
-  const writes=['prompts','pick'].includes(a.type)||a.input||(a.type==='words'&&wpid==='good'&&(S.grids[wsKey('good')]||[]).length===8),n=S.done.filter(d=>d.id===a.id).length;
+  const writes=['prompts','pick','home'].includes(a.type)||a.input||(a.type==='words'&&wpid==='good'&&(S.grids[wsKey('good')]||[]).length===8),n=S.done.filter(d=>d.id===a.id).length;
   return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div>
   <div class="why"><b>${L('why')}</b> ${esc(a.why)}</div>${body}
   <div class="foot">${writes?`<button class="btn blk" data-a="savej">${L('saveJ')}</button>`:`<button class="btn blk" data-a="done">${L('triedThis')}</button>`}<p class="donep">${n?L('triedN')(n):L('notesLocal')}</p></div>`;
@@ -955,6 +991,79 @@ function nightsBody(){
 function calcUpdate(){const ml=+$('#cml').value,abv=+$('#cabv').value;if(!(ml>0&&abv>0))return;S.cml=ml;S.cabv=abv;
   const g=grams(ml,abv);$('#cg').textContent=L('ccG')(r1(g));$('#cus').textContent=L('ccUS')(r1(g/14));$('#ccn').textContent=L('ccCN')(r1(g/10));$('#cbar').style.width=Math.min(100,g/56*100)+'%'}
 
+/* calming sounds (generated in the browser: no files, no internet) */
+let AC=null,SND=null,sndEnd=0,sndTick=null,sndKey='rain',sndMins=0,sndVol=.6;
+const SNDS=['rain','ocean','fan','tone'];
+function noise(kind){const n=AC.sampleRate*4,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;
+    if(kind==='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}
+    else{b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;d[i]=(b0+b1+b2+w*.1848)*.12}}
+  const s=AC.createBufferSource();s.buffer=b;s.loop=true;return s}
+function filt(type,f,q=.7){const x=AC.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;return x}
+function sndStart(){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){toast('tNoAudio');return}
+  sndStop(true);const out=AC.createGain();out.gain.value=0;out.connect(AC.destination);const src=[];
+  const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1]);return n[n.length-1]};
+  if(sndKey==='rain'){const a=noise('pink'),g=AC.createGain();g.gain.value=.9;chain(a,filt('highpass',500),filt('lowpass',7000),g,out);
+    const b=noise('brown'),g2=AC.createGain();g2.gain.value=.35;chain(b,filt('lowpass',300),g2,out);src.push(a,b)}
+  if(sndKey==='ocean'){const a=noise('brown'),g=AC.createGain();g.gain.value=.5;chain(a,filt('lowpass',900),g,out);
+    const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.09;lg.gain.value=.45;l.connect(lg);lg.connect(g.gain);
+    const c=noise('pink'),cg=AC.createGain();cg.gain.value=.08;chain(c,filt('highpass',1500),cg,out);const lg2=AC.createGain();lg2.gain.value=.07;l.connect(lg2);lg2.connect(cg.gain);src.push(a,c,l)}
+  if(sndKey==='fan'){const a=noise('brown'),g=AC.createGain();g.gain.value=.8;chain(a,filt('lowpass',650),g,out);
+    const h=AC.createOscillator(),hg=AC.createGain();h.frequency.value=110;hg.gain.value=.015;chain(h,hg,out);src.push(a,h)}
+  if(sndKey==='tone'){const lp=filt('lowpass',900),tg=AC.createGain();tg.gain.value=.5;chain(lp,tg,out);
+    const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.12;lg.gain.value=.15;l.connect(lg);lg.connect(tg.gain);src.push(l);
+    [[174.6,.22],[261.6,.14],[349.2,.08],[175.4,.18]].forEach(([f,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(lp);src.push(o)})}
+  src.forEach(n=>n.start());const t=AC.currentTime;out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(sndVol,t+2);
+  SND={key:sndKey,out,src};sndEnd=sndMins?Date.now()+sndMins*60000:0;
+  clearInterval(sndTick);sndTick=setInterval(()=>{if(sndEnd&&Date.now()>=sndEnd){sndStop();return}const r=$('#snrem');if(r)r.textContent=sndRemText()},1000);
+  if(view==='act'&&arg==='sounds'){keep=true;render()}
+}
+function sndStop(quick){if(!SND)return;const s=SND;SND=null;clearInterval(sndTick);sndEnd=0;
+  try{const t=AC.currentTime;s.out.gain.cancelScheduledValues(t);s.out.gain.setValueAtTime(s.out.gain.value,t);s.out.gain.linearRampToValueAtTime(0,t+(quick?.15:1.5));setTimeout(()=>{s.src.forEach(n=>{try{n.stop()}catch(e){}});s.out.disconnect()},quick?200:1600)}catch(e){}
+  if(!quick&&view==='act'&&arg==='sounds'){keep=true;render()}}
+const sndRemText=()=>sndEnd?L('snRem')(Math.max(1,Math.ceil((sndEnd-Date.now())/60000))):L('snNoTimer');
+function soundsBody(){const on=!!SND;
+  return `<div class="snd ${on?'on':''}"><div class="snr"><i></i><i></i><i></i><b>${L('snNames')[SNDS.indexOf(on?SND.key:sndKey)]}</b></div></div>
+  <div class="dpk">${SNDS.map((k,i)=>`<button data-a="snk" data-v="${k}" aria-pressed="${(on?SND.key:sndKey)===k}"><b>${L('snNames')[i]}</b><span>${L('snDesc')[i]}</span></button>`).join('')}</div>
+  <div class="step"><h4>${L('snTimer')}</h4><div class="picks" style="margin-top:8px">${[0,15,30,60].map(m=>`<button data-a="snt" data-v="${m}" aria-pressed="${sndMins===m}">${m?L('min')(m):L('snOff')}</button>`).join('')}</div>
+  <label class="fl" style="margin-top:12px">${L('snVol')}<input id="snv" type="range" min="0.1" max="1" step="0.05" value="${sndVol}"></label></div>
+  <button class="btn blk" data-a="snplay">${on?L('snStop'):L('snPlay')}</button>${on?`<p class="cyc" id="snrem" style="margin-top:8px">${sndRemText()}</p>`:''}
+  <p class="donep" style="margin-top:8px">${L('snNote')}</p>`}
+
+/* missing home */
+let hstage=1;
+const HOMEQ={en:['What do you miss most about home?','One small way to bring it here'],zh:['你最想念家乡的什么？','用一个小方法把它带到这里']};
+const TALK=[['Where’s your hometown?','你的家乡在哪里？','nǐ de jiāxiāng zài nǎlǐ?'],['What food from home do you miss?','你最想念家乡的什么菜？','nǐ zuì xiǎngniàn jiāxiāng de shénme cài?'],['Any good places to eat nearby?','附近有什么好吃的？','fùjìn yǒu shénme hǎochī de?'],['What do you do on weekends?','你周末一般做什么？','nǐ zhōumò yìbān zuò shénme?'],['Want to grab lunch together?','要不要一起吃午饭？','yào bú yào yìqǐ chī wǔfàn?'],['Can you teach me a phrase?','你能教我一句话吗？','nǐ néng jiāo wǒ yí jù huà ma?'],['What surprised you about Shanghai?','上海最让你惊讶的是什么？','Shànghǎi zuì ràng nǐ jīngyà de shì shénme?']];
+function homeBody(){const st=L('hmStages'),ln=L('hmLines'),c=S.checks.home||[],pts=[[30,70],[100,30],[180,118],[270,60]];
+  return `<div class="sup" style="margin-top:0"><h3>${L('hmCurveT')}</h3>
+  <svg class="hcv" viewBox="0 0 300 150" role="img" aria-label="${L('hmCurveT')}"><path d="M10 80 C50 20 80 20 110 32 S150 130 185 120 S240 60 290 58" fill="none" stroke="var(--vx)" stroke-width="4" stroke-linecap="round"/>
+  ${pts.map((p,i)=>`<g data-a="hstage" data-v="${i}" class="hpt ${hstage===i?'on':''}"><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="${hstage===i?9:6}"/><text x="${p[0]+(i===0?14:0)}" y="${p[1]+(i%2===0?28:-16)}" text-anchor="middle">${st[i]}</text></g>`).join('')}</svg>
+  <p class="hln"><b>${st[hstage]}</b>${ln[hstage]}</p><p class="note">${L('hmNote')}</p></div>
+  <div class="sup"><h3>${L('hmWaysT')}</h3><div class="cl" style="margin-top:8px">${L('hmWays').map((t,i)=>`<button data-a="hchk" data-v="${i}" aria-pressed="${c.includes(i)}"><span class="box"></span><span>${t}</span></button>`).join('')}</div></div>
+  <div class="sup"><h3>${L('hmTalkT')}</h3><p class="note" style="margin:0 0 8px">${L('hmTalkS')}</p><div class="say">${TALK.map(s=>`<div><small>${s[0]}</small><b lang="zh">${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div></div>
+  ${HOMEQ[S.lang].map((q,i)=>`<div class="step"${i?'':' style="margin-top:10px"'}><h4><span class="n">${i+1}</span>${q}</h4><textarea rows="1" data-q="${q}" aria-label="${q}"></textarea></div>`).join('')}
+  <div class="nudge" style="margin-top:4px">${L('hmTalk')} <button data-a="tab" data-v="support">${L('seeSupport')}</button></div>`}
+
+/* sleep diary */
+const tmin=t=>{const[h,m]=String(t||'').split(':').map(Number);return h*60+m};
+const slDur=e=>{let d=tmin(e.wake)-tmin(e.bed);if(d<=0)d+=1440;return d};
+const hm=m=>`${Math.floor(m/60)}h ${pad(m%60)}m`;
+function sleepBody(){S.sleep=S.sleep||{};const today=dkey(),cur=S.sleep[today]||{bed:'23:30',wake:'07:30',r:null},R=L('slR');
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d}),ent=days.map(d=>S.sleep[dkey(d)]),got=ent.filter(Boolean);
+  const avg=got.length?Math.round(got.reduce((a,e)=>a+slDur(e),0)/got.length):0;
+  const bt=got.map(e=>{let m=tmin(e.bed);return m<720?m+1440:m}),spread=bt.length>1?Math.max(...bt)-Math.min(...bt):0;
+  const tip=!got.length?L('slEmpty'):avg<420?L('slLow'):spread>90?L('slVary'):L('slGood');
+  return `<div class="step" style="margin-top:0"><h4>${L('slToday')}</h4>
+  <div class="frow" style="grid-template-columns:1fr 1fr;margin-top:8px"><label class="fl">${L('slBed')}<input id="slb" type="time" value="${cur.bed}"></label><label class="fl">${L('slWake')}<input id="slw" type="time" value="${cur.wake}"></label></div>
+  <p class="note" style="margin:10px 0 6px">${L('slRested')}</p><div class="moods" role="group" aria-label="${L('slRested')}" style="margin-top:0">${R.map((l,i)=>`<button data-a="slr" data-v="${i}" aria-pressed="${cur.r===i}">${face(i,MC[i])}${l}</button>`).join('')}</div>
+  <button class="btn blk" data-a="slsave" style="margin:10px 0 0">${S.sleep[today]?L('slUpdate'):L('slSave')}</button></div>
+  <div class="card"><h3>${L('slWeek')}</h3>
+  <div class="chart sl" role="img" aria-label="${L('slWeek')}">${ent.map(e=>`<div>${e?`<span>${(slDur(e)/60).toFixed(1)}</span><i style="height:${Math.min(100,slDur(e)/600*100)}%;background:${MC[e.r??2]}"></i>`:'<i class="e"></i>'}</div>`).join('')}<em style="bottom:${420/600*100}%"></em></div>
+  <div class="cx">${days.map(d=>`<span>${d.toLocaleDateString(L('locale'),{weekday:'narrow'})}</span>`).join('')}</div>
+  ${got.length?`<p class="note">${L('slAvg')(hm(avg))} · ${L('slNights')(got.length)}</p>`:''}<div class="nudge" style="margin-top:8px">${tip}</div></div>
+  <p class="note" style="margin-top:12px">${L('slMore')} <button class="lnk" data-a="open" data-v="sleep">${byId('sleep').t}</button> · <button class="lnk" data-a="open" data-v="wind">${byId('wind').t}</button></p>`}
+
 /* calm space photos (IndexedDB, this device only) */
 let PHOTOS=Array(6).fill(null),phSlot=0,pvOne=null;
 const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('qilinWellbeing',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
@@ -1056,6 +1165,14 @@ document.addEventListener('click',e=>{
   else if(a==='mood'){S.moods[dkey()]=+v;save();keep=true;render();toast('tCheck')}
   else if(a==='breathe')breathe();
   else if(a==='fgo')fGo();
+  else if(a==='snk'){sndKey=v;if(SND)sndStart();else{keep=true;render()}}
+  else if(a==='snt'){sndMins=+v;if(SND)sndEnd=sndMins?Date.now()+sndMins*60000:0;keep=true;render()}
+  else if(a==='snplay'){if(SND)sndStop();else{sndStart();markDone('sounds')}}
+  else if(a==='hstage'){hstage=+v;keep=true;render()}
+  else if(a==='hchk'){const c=S.checks.home||[],n=+v,i=c.indexOf(n);if(i>=0)c.splice(i,1);else c.push(n);S.checks.home=c;save();t.setAttribute('aria-pressed',c.includes(n))}
+  else if(a==='slr'){S.slr=+v;document.querySelectorAll('[data-a=slr]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(a==='slsave'){S.sleep=S.sleep||{};const k=dkey(),old=S.sleep[k],r=S.slr??(old&&old.r);if(r==null){toast('tPickRest');return}
+    S.sleep[k]={bed:$('#slb').value||'23:30',wake:$('#slw').value||'07:30',r};S.slr=null;markDone('sdiary');save();toast('tSleep');keep=true;render()}
   else if(a==='nt'){nt=v||null;render()}
   else if(a==='nhelp'){nt='help';go('act','nights')}
   else if(a==='nchk'){const c=S.checks.nplan||[],n=+v,i=c.indexOf(n);if(i>=0)c.splice(i,1);else c.push(n);S.checks.nplan=c;if(c.length===6)markDone('nights');save();keep=true;render()}
@@ -1112,7 +1229,7 @@ document.addEventListener('click',e=>{
   else if(a==='rename'){const n=$('#nn').value.trim();if(n){S.name=n;save();$('#sh').hidden=true;keep=true;render();toast('tName')}}
   else if(a==='wipe'){if(t.dataset.sure){const lang=S.lang;S=fresh();S.lang=lang;save();PHOTOS=Array(6).fill(null);phSave();$('#sh').hidden=true;$('#onb').hidden=false;render()}else{t.dataset.sure=1;t.textContent=L('wipeSure')}}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='cml'||t.id==='cabv'){calcSel=null;document.querySelectorAll('.dpk [aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));calcUpdate();return}if(t.tagName==='TEXTAREA'&&t.closest('.step')){t.style.height='44px';if(t.scrollHeight>t.clientHeight)t.style.height=(t.scrollHeight+3)+'px'}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='snv'){sndVol=+t.value;if(SND&&AC){SND.out.gain.cancelScheduledValues(AC.currentTime);SND.out.gain.setTargetAtTime(sndVol,AC.currentTime,.1)}return}if(t.id==='cml'||t.id==='cabv'){calcSel=null;document.querySelectorAll('.dpk [aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));calcUpdate();return}if(t.tagName==='TEXTAREA'&&t.closest('.step')){t.style.height='44px';if(t.scrollHeight>t.clientHeight)t.style.height=(t.scrollHeight+3)+'px'}});
 $('#sh').addEventListener('click',e=>{if(e.target.id==='sh')$('#sh').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sh').hidden=true;const el=$('#pv');if(el)el.remove()}});
 $('#of').addEventListener('submit',e=>{e.preventDefault();const n=$('#oname').value.trim();
