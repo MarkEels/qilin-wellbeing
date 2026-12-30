@@ -19,6 +19,36 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 input,textarea{font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;outline:none}
 input:focus,textarea:focus{border-color:var(--v)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* memory match */
+.mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{position:relative;aspect-ratio:1/1.05;perspective:600px;padding:0}
+.mc>span{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .4s cubic-bezier(.3,.8,.4,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;text-align:center}
+.mb{background:radial-gradient(circle,#f2b630 0 4px,transparent 5px) center/100% 100% no-repeat,radial-gradient(circle,rgba(255,255,255,.12) 0 1.5px,transparent 2px) 0 0/12px 12px,var(--v)}
+.mf{transform:rotateY(180deg);background:var(--card);border:1.5px solid var(--line)}
+.mc.o .mb{transform:rotateY(-180deg)}.mc.o .mf{transform:rotateY(0)}
+.mc.ok .mf{border-color:#2f7a4f;background:color-mix(in srgb,#2f7a4f 16%,var(--card))}
+.mf em{font-style:normal;font-size:28px;line-height:1}.mf small{font:600 10px/1.2 Inter,"PingFang SC",sans-serif;color:var(--mute)}
+.mf b{font:700 12px/1.2 Poppins,"PingFang SC",sans-serif;overflow-wrap:anywhere}.mf b.big{font-size:30px;font-weight:600}
+.mmbar{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 0;font:600 12.5px Inter,"PingFang SC",sans-serif;color:var(--mute)}
+.win{background:var(--vt);border-radius:14px;padding:12px;margin-top:12px;text-align:center;font:700 14px Poppins,"PingFang SC",sans-serif;color:var(--vx)}
+/* bubble wrap */
+.bw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:10px;border-radius:16px;background:color-mix(in srgb,#9fc6e6 22%,var(--card));border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.bw span{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.35) 22%,rgba(170,210,240,.35) 55%,rgba(110,160,205,.55) 100%);box-shadow:inset -2px -3px 5px rgba(60,110,160,.25),0 1px 2px rgba(0,0,0,.12);transition:transform .12s}
+.bw span.p{background:radial-gradient(circle at 50% 50%,rgba(140,180,215,.18),rgba(140,180,215,.32));box-shadow:inset 0 0 0 1px rgba(90,140,190,.25);transform:scale(.86)}
+.bwbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.bwbar b{font:700 14px Poppins,"PingFang SC",sans-serif}
+.bwbar .btn{padding:7px 12px;font-size:12.5px;min-height:34px}
+/* sand garden */
+#sg{width:100%;aspect-ratio:1/1;border-radius:16px;display:block;touch-action:none;box-shadow:inset 0 0 0 1px var(--line)}
+.sgt{display:flex;gap:8px;margin-top:10px}
+.sgt button{flex:1;min-height:40px;border-radius:12px;border:1.5px solid var(--line);font:700 13px Poppins,"PingFang SC",sans-serif;background:var(--card);color:var(--ink)}
+.sgt button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+/* safety plan */
+.spd{background:#8c1d2c;color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.spd a{color:#fff;font:700 13px Poppins,sans-serif;background:rgba(255,255,255,.18);padding:5px 9px;border-radius:9px;text-decoration:none}
+.step .spro{margin:8px 0 0 32px}
+.spro .ln{padding:6px 0}.spro .ln b{white-space:normal;line-height:1.3}
 </style>
 </head>
 <body>
@@ -458,7 +488,7 @@ pcLimit:'My limit tonight',pcOf:l=>`of ${l} drinks`,pcPick:'Had a drink? Tap wha
 hpFirst:'Their safety comes first. Make the call.',hpSigns:'Any one of these? Call now.',hpWait:'While you wait',hpRec:'Recovery position: on their side, top knee bent, hand under cheek.',hpSleep:'Don’t let them “sleep it off” — alcohol levels can keep rising after the last drink.',
 syTipsT:'Tips',syTips:['Holding a soft drink means fewer refills.','Clinking with someone senior? Holding your glass a little lower is polite — tea works too.','A smile and a short reason is enough. You don’t owe anyone a drink.'],
 mfMyth:'Myth',mfFact:'Fact',mfRight:'Right!',mfWrong:'Not quite.',mfScore:(a,b)=>b?`${a} of ${b} right`:'Tap Myth or Fact for each one.',
-afRecover:'Recover with water, a real meal and rest. More alcohol won’t cure a hangover.',afTalk:'Thinking about your drinking? Health Center counselors can talk it through, free and confidential.',drinkHelp:'Friend drank too much?',ySafe:'Move gently. Skip anything that hurts.',allPoses:'← All poses',ySides:'Both sides',yPrev:'← Previous',yNext:'Next →',bkT:'Backup',bkCopy:'Copy backup code',bkHint:'Keep it in Notes or a chat with yourself. Photos not included.',bkPaste:'Paste a backup code to restore',bkDo:'Restore',tCopied:'Copied',tCopyManual:'Select the code and copy it',tRestored:'Restored',tBadCode:'That code didn’t work',jCopy:'Copy journal as text',inWecom:'Using WeCom? Back up from your profile.',phHint:'Places, things and people that calm you.',phAdd:'Add photo',phView:'View full screen',phLocal:'Photos stay on this device.',phReplace:'Replace photo',phRemove:'Remove photo',phTags:['Place','Thing','Person'],phTagQ:'What is it?',tPhoto:'Photo added',tPhotoErr:'Couldn’t read that photo',vWatch:'Watch on YouTube ↗',vBy:'Headspace · Andy Puddicombe',vNote:'YouTube needs a VPN in mainland China. In English.',vAlt:'No VPN? Try',welcome:n=>n?`Welcome, ${n}`:'Welcome',welcomeBack:n=>`Welcome back, ${n}`,wsHint:'Drag, or tap first and last letter',wsPick:'Words run across, down or diagonally.',allPz:'← All puzzles',wsDone:'Complete ✓',wsAgain:'Play again',wsNext:'Next puzzle',wsFound:(n,t)=>`${n} of ${t} found`,wsAll:'All found — well done!',tWord:'Found one!',sitesD:'Degree campuses',sitesG:'Global academic sites',allSites:'← All sites',colHint:'Pick a color, tap a shape.',clearPic:'Start over',fStart:'Start',fPause:'Pause',fResume:'Resume',fReset:'Reset',fFocus:'Focus',fBreak:'Break',fBreakT:'Time for a 5-minute break',fStartBreak:'Start break',fBreakDone:'Break over — nice work',tFocus:'Block done — logged',ventBtn:'Let it go',ventPh:'Go on. No one will read this.',tVent:'Gone — nothing was saved.',langLabel:'切换到中文',locale:'en-US'},
+afRecover:'Recover with water, a real meal and rest. More alcohol won’t cure a hangover.',afTalk:'Thinking about your drinking? Health Center counselors can talk it through, free and confidential.',drinkHelp:'Friend drank too much?',ySafe:'Move gently. Skip anything that hurts.',allPoses:'← All poses',ySides:'Both sides',yPrev:'← Previous',yNext:'Next →',bkT:'Backup',bkCopy:'Copy backup code',bkHint:'Keep it in Notes or a chat with yourself. Photos not included.',bkPaste:'Paste a backup code to restore',bkDo:'Restore',tCopied:'Copied',tCopyManual:'Select the code and copy it',tRestored:'Restored',tBadCode:'That code didn’t work',jCopy:'Copy journal as text',inWecom:'Using WeCom? Back up from your profile.',phHint:'Places, things and people that calm you.',phAdd:'Add photo',phView:'View full screen',phLocal:'Photos stay on this device.',phReplace:'Replace photo',phRemove:'Remove photo',phTags:['Place','Thing','Person'],phTagQ:'What is it?',tPhoto:'Photo added',tPhotoErr:'Couldn’t read that photo',vWatch:'Watch on YouTube ↗',vBy:'Headspace · Andy Puddicombe',vNote:'YouTube needs a VPN in mainland China. In English.',vAlt:'No VPN? Try',welcome:n=>n?`Welcome, ${n}`:'Welcome',welcomeBack:n=>`Welcome back, ${n}`,wsHint:'Drag, or tap first and last letter',wsPick:'Words run across, down or diagonally.',allPz:'← All puzzles',wsDone:'Complete ✓',wsAgain:'Play again',wsNext:'Next puzzle',wsFound:(n,t)=>`${n} of ${t} found`,wsAll:'All found — well done!',tWord:'Found one!',sitesD:'Degree campuses',sitesG:'Global academic sites',allSites:'← All sites',colHint:'Pick a color, tap a shape.',clearPic:'Start over',fStart:'Start',fPause:'Pause',fResume:'Resume',fReset:'Reset',fFocus:'Focus',fBreak:'Break',fBreakT:'Time for a 5-minute break',fStartBreak:'Start break',fBreakDone:'Break over — nice work',tFocus:'Block done — logged',ventBtn:'Let it go',ventPh:'Go on. No one will read this.',tVent:'Gone — nothing was saved.',mmPick:'Find the pairs. No timer, no rush.',allThemes:'← All themes',mmMoves:n=>`${n} moves`,mmBest:n=>`Best: ${n} moves`,mmNew:'Not played yet',mmWin:n=>`All pairs found in ${n} moves!`,mmAgain:'Play again',mmNext:'Next theme',mmHint:'Tap two cards to flip them.',mmCard:'Card',bwPopped:n=>`${n} popped`,bwFresh:'New sheet',bwSnd:o=>o?'Sound: on':'Sound: off',bwHint:'Tap or swipe across the bubbles.',bwAll:'Sheet done. Breathe out.',sgTools:['Rake','Stone'],sgSmooth:'Smooth',sgHint:'Drag to rake. Tap to place a stone.',sgSounds:'Add calming sounds →',sgArea:'Sand garden',spDanger:'In danger right now? Call 120, or Campus Safety:',spSaved:'Saved only on this device.',spCopy:'Copy my plan',spSave:'I’ve made my plan',spShare:'Consider sharing it with someone you trust.',spSteps:[['My warning signs','Signs a hard moment is starting.','e.g. not sleeping, pulling away from friends'],['Things I can do on my own','Ways to calm or distract myself.','e.g. a walk, a shower, music, slow breathing'],['People and places that help','Where I can be around others.','e.g. a café, the library, a friend’s room'],['People I can ask for help','Names and how to reach them.','e.g. Mia · WeChat, Dad · phone'],['Professionals I can call','Tap a number to call. Add your own below.','e.g. my counselor or doctor'],['Making my space safer','Things to put away, or ask someone to keep.','e.g. ask a friend to hold onto something'],['My reason to keep going','What matters most to me.','e.g. my family, my dog, seeing the sea again']],tPlan:'Plan saved',spCN:'24/7 · from China',spIntl:'24/7 · international',splanT:'My safety plan',spEmpty:'Write in at least one step first',relSupT:'Confidential support',relSupP:'Talk it through and learn your options.',langLabel:'切换到中文',locale:'en-US'},
 zh:{brand:'麒麟身心健康',brandSub:'上海纽约大学 · 学生健康中心',nToday:'今天',nExp:'小实验',nJournal:'日记',nSupport:'支持',
 kick:'上海纽约大学学生健康中心',tagline:'用小实验，过更平静的每一天。',
 askName:'我们该怎么称呼你？',namePh:'例如：小明',consent:'我了解这不是紧急求助或心理咨询服务。',
@@ -506,7 +536,7 @@ pcLimit:'今晚上限',pcOf:l=>`/ ${l} 杯`,pcPick:'喝了一杯？点选是什�
 hpFirst:'安全第一，立即打电话。',hpSigns:'出现任何一项？立即求助。',hpWait:'等待救援时',hpRec:'复原卧位：侧卧，上方膝盖弯曲，手垫在脸颊下。',hpSleep:'不要让他们“睡一觉就好”——停杯后血液酒精浓度还可能继续升高。',
 syTipsT:'小贴士',syTips:['手里拿着饮料，别人就少给你倒酒。','和长辈碰杯时，杯口稍低一点更礼貌——以茶代酒也可以。','微笑加一句简短理由就够了。你不欠任何人一杯酒。'],
 mfMyth:'谣言',mfFact:'真相',mfRight:'答对了！',mfWrong:'不太对。',mfScore:(a,b)=>b?`答对 ${a}/${b}`:'每题选择“谣言”或“真相”。',
-afRecover:'多喝水、好好吃饭、休息来恢复。再喝酒并不能解宿醉。',afTalk:'想聊聊饮酒问题？健康中心的咨询师可以和你谈谈，免费且保密。',drinkHelp:'朋友喝多了？看看怎么做',ySafe:'动作要轻柔，感到疼痛就跳过。',allPoses:'← 全部体式',ySides:'两侧都做',yPrev:'← 上一个',yNext:'下一个 →',bkT:'备份',bkCopy:'复制备份码',bkHint:'存到备忘录，或发给自己。不含照片。',bkPaste:'粘贴备份码以恢复',bkDo:'恢复',tCopied:'已复制',tCopyManual:'请选中备份码并复制',tRestored:'已恢复',tBadCode:'备份码无效',jCopy:'复制日记文本',inWecom:'在企业微信中？请在个人资料里备份。',phHint:'让你平静的地方、事物和人。',phAdd:'添加照片',phView:'全屏查看',phLocal:'照片仅保存在本设备。',phReplace:'更换照片',phRemove:'移除照片',phTags:['地方','事物','人'],phTagQ:'这是什么？',tPhoto:'已添加照片',tPhotoErr:'无法读取这张照片',vWatch:'在 YouTube 观看 ↗',vBy:'Headspace · Andy Puddicombe 引导',vNote:'在中国大陆需 VPN 观看。英文语音。',vAlt:'没有 VPN？试试',welcome:n=>n?`欢迎，${n}`:'欢迎',welcomeBack:n=>`欢迎回来，${n}`,wsHint:'滑动，或点首尾两字',wsPick:'词语可横排、竖排或斜排。',allPz:'← 全部谜题',wsDone:'已完成 ✓',wsAgain:'再玩一次',wsNext:'下一个谜题',wsFound:(n,t)=>`已找到 ${n}/${t}`,wsAll:'全部找到了——太棒了！',tWord:'找到一个！',sitesD:'学位校园',sitesG:'全球学术中心',allSites:'← 全部地点',colHint:'选颜色，点形状。',clearPic:'重新开始',fStart:'开始',fPause:'暂停',fResume:'继续',fReset:'重置',fFocus:'专注',fBreak:'休息',fBreakT:'该休息 5 分钟了',fStartBreak:'开始休息',fBreakDone:'休息结束——做得好',tFocus:'时段完成——已记录',ventBtn:'放手',ventPh:'写吧，没人会看到。',tVent:'已清空——什么都没保存。',langLabel:'Switch to English',locale:'zh-CN'}
+afRecover:'多喝水、好好吃饭、休息来恢复。再喝酒并不能解宿醉。',afTalk:'想聊聊饮酒问题？健康中心的咨询师可以和你谈谈，免费且保密。',drinkHelp:'朋友喝多了？看看怎么做',ySafe:'动作要轻柔，感到疼痛就跳过。',allPoses:'← 全部体式',ySides:'两侧都做',yPrev:'← 上一个',yNext:'下一个 →',bkT:'备份',bkCopy:'复制备份码',bkHint:'存到备忘录，或发给自己。不含照片。',bkPaste:'粘贴备份码以恢复',bkDo:'恢复',tCopied:'已复制',tCopyManual:'请选中备份码并复制',tRestored:'已恢复',tBadCode:'备份码无效',jCopy:'复制日记文本',inWecom:'在企业微信中？请在个人资料里备份。',phHint:'让你平静的地方、事物和人。',phAdd:'添加照片',phView:'全屏查看',phLocal:'照片仅保存在本设备。',phReplace:'更换照片',phRemove:'移除照片',phTags:['地方','事物','人'],phTagQ:'这是什么？',tPhoto:'已添加照片',tPhotoErr:'无法读取这张照片',vWatch:'在 YouTube 观看 ↗',vBy:'Headspace · Andy Puddicombe 引导',vNote:'在中国大陆需 VPN 观看。英文语音。',vAlt:'没有 VPN？试试',welcome:n=>n?`欢迎，${n}`:'欢迎',welcomeBack:n=>`欢迎回来，${n}`,wsHint:'滑动，或点首尾两字',wsPick:'词语可横排、竖排或斜排。',allPz:'← 全部谜题',wsDone:'已完成 ✓',wsAgain:'再玩一次',wsNext:'下一个谜题',wsFound:(n,t)=>`已找到 ${n}/${t}`,wsAll:'全部找到了——太棒了！',tWord:'找到一个！',sitesD:'学位校园',sitesG:'全球学术中心',allSites:'← 全部地点',colHint:'选颜色，点形状。',clearPic:'重新开始',fStart:'开始',fPause:'暂停',fResume:'继续',fReset:'重置',fFocus:'专注',fBreak:'休息',fBreakT:'该休息 5 分钟了',fStartBreak:'开始休息',fBreakDone:'休息结束——做得好',tFocus:'时段完成——已记录',ventBtn:'放手',ventPh:'写吧，没人会看到。',tVent:'已清空——什么都没保存。',mmPick:'翻牌找配对。不计时，慢慢来。',allThemes:'← 全部主题',mmMoves:n=>`${n} 步`,mmBest:n=>`最佳：${n} 步`,mmNew:'还没玩过',mmWin:n=>`全部配对完成，共 ${n} 步！`,mmAgain:'再玩一次',mmNext:'下一个主题',mmHint:'点两张牌翻开。',mmCard:'卡牌',bwPopped:n=>`已戳破 ${n} 个`,bwFresh:'换一张',bwSnd:o=>o?'声音：开':'声音：关',bwHint:'点击或滑过泡泡。',bwAll:'全部戳完，呼一口气。',sgTools:['耙沙','放石头'],sgSmooth:'抹平',sgHint:'拖动耙沙，点击放石头。',sgSounds:'配上舒缓声音 →',sgArea:'沙之庭院',spDanger:'现在有危险？请拨打 120，或校园安全：',spSaved:'自动保存，仅存于本设备。',spCopy:'复制我的计划',spSave:'我已完成计划',spShare:'可以分享给你信任的人。',spSteps:[['我的预警信号','艰难时刻快来时的信号。','例如：睡不着、开始疏远朋友'],['我自己能做的事','让自己平静或转移注意力的方法。','例如：散步、洗澡、听音乐、慢呼吸'],['能帮到我的人和地方','可以和别人待在一起的地方。','例如：咖啡馆、图书馆、朋友的房间'],['我可以求助的人','名字和联系方式。','例如：小美·微信，爸爸·电话'],['我可以联系的专业人士','点击号码即可拨打，也可在下方添加。','例如：我的咨询师或医生'],['让我的环境更安全','可以收起来或请人保管的东西。','例如：请朋友帮忙保管某样东西'],['我坚持下去的理由','对我最重要的是什么。','例如：家人、我的狗、再看一次大海']],tPlan:'计划已保存',spCN:'24 小时 · 中国境内',spIntl:'24 小时 · 国际',splanT:'我的安全计划',spEmpty:'请至少先写一步',relSupT:'保密支持',relSupP:'聊一聊，了解你可以怎么做。',langLabel:'Switch to English',locale:'zh-CN'}
 };
 const L=k=>T[S.lang][k];
 
@@ -575,6 +605,16 @@ const A=[
   cards:[['Some stress helps','A racing heart and focus help you perform.'],['Past the peak, it backfires','Nonstop pressure narrows thinking and hurts sleep.'],['Know your signs','Tight shoulders, short temper, 2am scrolling.'],['Try this','Spot a sign? Do a 3-minute calm experiment.']]},
  zh:{t:'好压力',b:'适度压力有帮助，太多则不然。',why:'四条短读，每条一个要点。',
   cards:[['有些压力有用','心跳加快、注意力集中，是在为表现做准备。'],['过了峰值会反噬','压力不停累积，思路变窄、睡眠变差。'],['认识你的信号','肩膀紧、易发火、凌晨两点刷手机。'],['试试这个','发现信号？先做一个三分钟平静练习。']]}},
+{id:'screens',cat:'learn',m:3,type:'learn',
+ en:{t:'Screen time',b:'When scrolling starts to cost you.',why:'Four quick reads, one idea each.',
+  cards:[['Late screens, later sleep','Bright, busy screens keep your brain alert at night.'],['Feeds feed comparison','Highlight reels can make your own life feel smaller.'],['Rest your eyes','Every 20 minutes, look 20 feet away for 20 seconds.'],['Try today','Phone out of the bedroom, or a 30-minute app limit.']]},
+ zh:{t:'屏幕时间',b:'刷手机开始有代价的时候。',why:'四条短读，每条一个要点。',
+  cards:[['睡前刷屏，睡得更晚','明亮又热闹的屏幕会让大脑在夜里保持兴奋。'],['信息流引发比较','别人的高光时刻会让自己的生活显得黯淡。'],['让眼睛休息','每 20 分钟，看向 6 米外 20 秒。'],['今天试试','手机不进卧室，或给应用设 30 分钟上限。']]}},
+{id:'outside',cat:'learn',m:3,type:'learn',
+ en:{t:'Get outside, together',b:'Why fresh air and sport lift your mood.',why:'Four quick reads, one idea each.',
+  cards:[['Movement lifts mood','Even a brisk walk can ease stress and low mood.'],['Green space calms','Time in nature helps a busy mind slow down.'],['Daylight sets your clock','Morning light outdoors helps you sleep at night.'],['Better with others','Team sports and group walks build real friendships.']]},
+ zh:{t:'走出去，一起动',b:'为什么户外和运动让心情变好。',why:'四条短读，每条一个要点。',
+  cards:[['运动提升心情','哪怕快走一会儿，也能缓解压力和低落。'],['绿地让人平静','在树木和水边待一会儿，思绪会慢下来。'],['日光校准生物钟','早上到户外晒晒太阳，晚上更好入睡。'],['和别人一起更好','团队运动和结伴散步能建立真正的友谊。']]}},
 {id:'doodle',cat:'create',m:5,type:'draw',
  en:{t:'Symmetry doodle',b:'Draw and watch it mirror.',why:'Low-stakes drawing quiets a busy mind.'},
  zh:{t:'对称涂鸦',b:'随手画，看它变成图案。',why:'没有压力的涂画能让思绪安静下来，怎么画都对。'}},
@@ -636,7 +676,24 @@ const A=[
  zh:{t:'睡眠日记',b:'记录睡眠，查看一周规律。',why:'看见规律，才更容易调整。'}},
 {id:'color',cat:'create',m:10,type:'color',
  en:{t:'Mindful coloring',b:'Color in an NYU site.',why:'Busy hands, calm mind.'},
- zh:{t:'正念涂色',b:'为一个纽约大学地点涂色。',why:'涂色让双手忙碌，让心安静。'}}
+ zh:{t:'正念涂色',b:'为一个纽约大学地点涂色。',why:'涂色让双手忙碌，让心安静。'}},
+{id:'match',cat:'play',m:5,type:'match',
+ en:{t:'Memory match',b:'Flip cards to find the pairs.',why:'Gentle focus quiets a racing mind.'},
+ zh:{t:'记忆翻牌',b:'翻牌找出配对。',why:'轻柔的专注能让纷乱的思绪安静下来。'}},
+{id:'bubbles',cat:'play',m:2,type:'bubbles',
+ en:{t:'Bubble wrap',b:'Pop as many as you like.',why:'A tiny fidget can ease restless energy.'},
+ zh:{t:'泡泡纸',b:'想戳多少就戳多少。',why:'小小的解压动作能释放焦躁的能量。'}},
+{id:'sand',cat:'play',m:5,type:'sand',
+ en:{t:'Sand garden',b:'Rake slow patterns in sand.',why:'Slow, repeated movement helps you settle.'},
+ zh:{t:'沙之庭院',b:'在沙上慢慢耙出纹路。',why:'缓慢重复的动作帮你静下来。'}},
+{id:'splan',cat:'safe',m:10,type:'splan',noToday:true,
+ en:{t:'My safety plan',b:'A private plan for hard moments.',why:'A plan made on a calm day is easier to follow.'},
+ zh:{t:'我的安全计划',b:'为艰难时刻准备的私密计划。',why:'平静时做好的计划，难熬时更容易照着做。'}},
+{id:'relate',cat:'safe',m:4,type:'learn',contacts:true,
+ en:{t:'Healthy relationships',b:'Consent, red flags, helping friends.',why:'Knowing the signs keeps you and friends safer.',
+  cards:[['Consent is a clear yes','Freely given, and it can change at any time.'],['Silence isn’t a yes','Nor is being drunk, asleep or pressured.'],['Healthy looks like','Respect, trust, honesty and room to be you.'],['Red flags','Checking your phone, cutting you off, put-downs.'],['Helping a friend','Listen, believe them, let them choose next steps.'],['You’re not alone','Confidential support is there any time.']]},
+ zh:{t:'健康的关系',b:'同意、危险信号与帮助朋友。',why:'了解这些信号，保护自己和朋友。',
+  cards:[['同意是明确的“愿意”','出于自愿，而且随时可以改变。'],['沉默不等于同意','醉酒、睡着或被施压时也不算。'],['健康的关系','尊重、信任、坦诚，能做自己。'],['危险信号','查你手机、隔离你、贬低你。'],['帮助朋友','倾听、相信他们，让他们决定下一步。'],['你并不孤单','随时都能获得保密支持。']]}}
 ];
 const X=a=>Object.assign({},a,a[S.lang]);   /* experiment in current language */
 const byId=id=>X(A.find(a=>a.id===id));
@@ -664,7 +721,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const icon=a=>`<span class="ic" style="background:${CC[a.cat]}">${svg(a.cat)}</span>`;
 const doneSet=()=>new Set(S.done.map(d=>d.id));
 const streak=()=>{const days=new Set([...S.done.map(d=>d.date),...Object.keys(S.moods)]);let n=0,d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n};
-const pickToday=()=>{const m=S.moods[dkey()];if(m!==undefined&&m<=1)return byId('square');const n=Math.floor(new Date(dkey()).getTime()/864e5);return X(A[n%A.length])};
+const pickToday=()=>{const m=S.moods[dkey()];if(m!==undefined&&m<=1)return byId('square');const n=Math.floor(new Date(dkey()).getTime()/864e5);const P=A.filter(a=>!a.noToday);return X(P[n%P.length])};
 const card=a=>`<button class="act" data-a="open" data-v="${a.id}">${icon(a)}<div><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p><div class="meta"><span class="tag">${L('cats')[a.cat]}</span><span class="tag">${L('min')(a.m)}</span>${doneSet().has(a.id)?`<span class="tag d">${L('tried')}</span>`:''}</div></div></button>`;
 const greet=()=>{const h=new Date().getHours();return L('greet')(L(h<12?'gm':h<18?'ga':'ge'),esc(S.name))};
 const fmtDay=d=>d.toLocaleDateString(L('locale'),{weekday:'long',month:'long',day:'numeric'});
@@ -720,6 +777,11 @@ act(){
   if(a.type==='yoga')body=`<div class="nudge" style="margin:0 0 12px">${L('ySafe')}</div>${YV.map(v=>`<a class="yv" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><span class="vp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#3a2700"/></svg></span><span><b>${v[S.lang]}</b><small>Yoga With Adriene · ${L('min')(v.m)} · YouTube ↗</small></span></a>`).join('')}
     <p class="note">${L('vNote')}</p><p class="note">${L('vAlt')} <button class="lnk" data-a="open" data-v="stretch">${esc(byId('stretch').t)}</button> · <button class="lnk" data-a="open" data-v="scan">${esc(byId('scan').t)}</button></p>`;
   if(a.type==='nights')body=nightsBody();
+  if(a.type==='match')body=matchBody();
+  if(a.type==='bubbles')body=bubblesBody();
+  if(a.type==='sand')body=sandBody();
+  if(a.type==='splan')body=planBody();
+  if(a.type==='learn'&&a.contacts)body+=relSupport();
   if(a.type==='sounds')body=soundsBody();
   if(a.type==='home')body=homeBody();
   if(a.type==='sdiary')body=sleepBody();
@@ -729,6 +791,7 @@ act(){
     <p class="note" style="margin:0 0 10px">${L('phHint')}</p>
     <div class="phg">${PHOTOS.map((p,i)=>p?`<button class="pht" data-a="phslot" data-v="${i}" aria-label="${L('phTagQ')}"><img src="${p.src}" alt="">${p.tag!=null?`<span>${L('phTags')[p.tag]}</span>`:''}</button>`:`<button class="pht e" data-a="phslot" data-v="${i}"><b>+</b><span>${L('phAdd')}</span></button>`).join('')}</div>
     ${n?`<button class="btn blk" data-a="phview" style="margin-top:12px">${L('phView')}</button>`:''}<p class="donep" style="margin-top:8px">${L('phLocal')}</p>`}
+  if(a.type==='splan')return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div><div class="why"><b>${L('why')}</b> ${esc(a.why)}</div>${body}<div class="foot"><div class="frow" style="grid-template-columns:1fr 1fr"><button class="btn o" data-a="spcopy">${L('spCopy')}</button><button class="btn blk" data-a="spsave">${L('spSave')}</button></div></div>`;
   if(a.type==='vent')return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div><div class="why"><b>${L('why')}</b> ${esc(a.why)}</div>${body}`;
   const writes=['prompts','pick','home'].includes(a.type)||a.input||(a.type==='words'&&wpid==='good'&&(S.grids[wsKey('good')]||[]).length===8),n=S.done.filter(d=>d.id===a.id).length;
   return `<div class="hero2"><button class="back" data-a="back">${L('back')}</button><span class="tag">${L('cats')[a.cat]} · ${L('min')(a.m)}</span><h2>${esc(a.t)}</h2><p>${esc(a.b)}</p></div>
@@ -786,6 +849,7 @@ function render(){
   $('#av').textContent=(S.name||'?').trim().slice(0,2).toUpperCase();
   if(view==='act'&&byId(arg).type==='draw')initDraw();
   if(view==='act'&&byId(arg).type==='words')initWords();
+  if(view==='act'){const ty=byId(arg).type;if(ty==='match')initMatch();if(ty==='bubbles')initBubbles();if(ty==='sand')initSand();if(ty==='splan')document.querySelectorAll('#scr [data-sp]').forEach(t=>{if(t.scrollHeight>t.clientHeight)t.style.height=(t.scrollHeight+3)+'px'})}
   if(view==='act'&&byId(arg).type==='focus'){if(F.id!==arg)fInit(byId(arg));F.run=false;fDraw()}
   const p=document.querySelector('.chips [aria-pressed=true]');if(p){const r=p.parentNode;r.scrollLeft=p.offsetLeft-r.offsetLeft-(r.clientWidth-p.offsetWidth)/2}
 }
@@ -818,6 +882,88 @@ W2('drinks','Café break','COFFEE MATCHA BOBA COCOA JUICE LATTE SMOOTHIE LEMONAD
 W2('space','Space','PLANET COMET GALAXY ROCKET STAR ORBIT NEBULA ASTRONAUT','太空','行星 彗星 银河 火箭 星星 轨道 星云 宇航员')
 ];
 let wpid=null;
+/* memory match */
+const MMT=[
+ {id:'animals',en:'Cute animals',zh:'可爱动物',em:[['🐼','Panda','熊猫'],['🦦','Otter','水獭'],['🐨','Koala','考拉'],['🐶','Puppy','小狗'],['🐱','Kitten','小猫'],['🐰','Rabbit','兔子'],['🐬','Dolphin','海豚'],['🐧','Penguin','企鹅']]},
+ {id:'food',en:'Shanghai eats',zh:'上海美食',em:[['🥟','Dumplings','小笼包'],['🍜','Noodles','面条'],['🦀','Hairy crab','大闸蟹'],['🍵','Green tea','绿茶'],['🥮','Mooncake','月饼'],['🧋','Milk tea','奶茶'],['🍡','Tangyuan','汤圆'],['🍲','Hot pot','火锅']]},
+ {id:'calm',en:'Calm things',zh:'平静小物',em:[['🌿','Leaf','叶子'],['🌊','Wave','海浪'],['🌙','Moon','月亮'],['☕','Coffee','咖啡'],['🕯️','Candle','蜡烛'],['🌸','Blossom','花朵'],['⭐','Star','星星'],['📚','Books','书本']]},
+ {id:'sh',en:'Shanghai sights',zh:'上海地标',tx:[['The Bund','外滩'],['Yu Garden','豫园'],['Oriental Pearl','东方明珠'],['Shanghai Tower','上海中心'],['Century Park','世纪公园'],['Jing’an Temple','静安寺'],['Tianzifang','田子坊'],['NYU Shanghai','上海纽约大学']]},
+ {id:'chars',en:'Chinese characters',zh:'汉字与英文',tx:[['水','water'],['火','fire'],['山','mountain'],['月','moon'],['心','heart'],['人','person'],['日','sun'],['木','tree']]},
+ {id:'sites',en:'NYU sites',zh:'纽大全球地点',tx:{en:[['Accra','Ghana'],['Berlin','Germany'],['Florence','Italy'],['London','UK'],['Madrid','Spain'],['Paris','France'],['Prague','Czechia'],['Sydney','Australia']],zh:[['阿克拉','加纳'],['柏林','德国'],['佛罗伦萨','意大利'],['伦敦','英国'],['马德里','西班牙'],['巴黎','法国'],['布拉格','捷克'],['悉尼','澳大利亚']]}}
+];
+let mmid=null,MM=null;
+const mmTx=T=>Array.isArray(T.tx)?T.tx:T.tx[S.lang];
+function mmNew(id){const d=[];for(let k=0;k<8;k++){d.push({k,s:0},{k,s:1})}for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}MM={id,d,open:[],ok:new Set(),moves:0,lock:false}}
+function mmFace(T,c){if(T.em){const e=T.em[c.k];return `<em>${e[0]}</em><small>${esc(S.lang==='zh'?e[2]:e[1])}</small>`}
+  const t=mmTx(T)[c.k][c.s];return `<b class="${/^[\u4e00-\u9fff]{1,2}$/.test(t)&&T.id==='chars'?'big':''}">${esc(t)}</b>`}
+function matchBody(){const T=MMT.find(x=>x.id===mmid);
+  if(!T)return `<p class="note" style="margin:0 0 10px">${L('mmPick')}</p><div class="pz">${MMT.map(x=>{const b=S.grids['mm_'+x.id];return `<button data-a="mmt" data-v="${x.id}" class="${b?'dn':''}"><b>${esc(x[S.lang])}</b><span>${b?L('mmBest')(b):L('mmNew')}</span></button>`}).join('')}</div>`;
+  if(!MM||MM.id!==mmid)mmNew(mmid);const win=MM.ok.size===16,best=S.grids['mm_'+mmid];
+  return `<div class="colhd"><button class="btn o" data-a="mmt" data-v="">${L('allThemes')}</button><span><b>${esc(T[S.lang])}</b>${L('mmHint')}</span></div>
+  <div class="mm" id="mm">${MM.d.map((c,i)=>`<button class="mc${MM.ok.has(i)||MM.open.includes(i)?' o':''}${MM.ok.has(i)?' ok':''}" data-m="${i}" aria-label="${L('mmCard')} ${i+1}"><span class="mb"></span><span class="mf">${mmFace(T,c)}</span></button>`).join('')}</div>
+  <div class="mmbar"><span id="mmv">${L('mmMoves')(MM.moves)}</span><span>${best?L('mmBest')(best):''}</span></div>
+  ${win?`<div class="win">${L('mmWin')(MM.moves)}</div><div class="frow" style="grid-template-columns:1fr 1fr;margin-top:10px"><button class="btn o" data-a="mmagain">${L('mmAgain')}</button><button class="btn" data-a="mmnext">${L('mmNext')}</button></div>`:''}`}
+function initMatch(){const g=$('#mm');if(!g)return;const T=MMT.find(x=>x.id===mmid);
+  g.onclick=e=>{const b=e.target.closest('[data-m]');if(!b||MM.lock)return;const i=+b.dataset.m;if(MM.ok.has(i)||MM.open.includes(i))return;
+    b.classList.add('o');MM.open.push(i);if(MM.open.length<2)return;
+    MM.moves++;$('#mmv').textContent=L('mmMoves')(MM.moves);const[x,y]=MM.open;
+    if(MM.d[x].k===MM.d[y].k){MM.ok.add(x);MM.ok.add(y);MM.open=[];g.querySelectorAll(`[data-m="${x}"],[data-m="${y}"]`).forEach(n=>n.classList.add('ok'));
+      if(MM.ok.size===16){const k='mm_'+mmid;if(!S.grids[k]||MM.moves<S.grids[k])S.grids[k]=MM.moves;markDone('match');setTimeout(()=>{keep=true;render()},500)}}
+    else{MM.lock=true;setTimeout(()=>{g.querySelectorAll(`[data-m="${x}"],[data-m="${y}"]`).forEach(n=>n.classList.remove('o'));MM.open=[];MM.lock=false},850)}}}
+
+/* bubble wrap */
+let BW=new Set(),bwSnd=true,bwCount=0;
+function popSound(){if(!bwSnd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){return}
+  const t=AC.currentTime,n=Math.floor(AC.sampleRate*.05),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);
+  const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1300+Math.random()*1100;f.Q.value=1.1;const g=AC.createGain();g.gain.value=.7;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);
+  const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(70,t+.06);og.gain.setValueAtTime(.25,t);og.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(og);og.connect(AC.destination);o.start(t);o.stop(t+.08)}
+const bubblesBody=()=>`<div class="bw" id="bw" aria-label="${L('bwHint')}">${[...Array(49)].map((_,i)=>`<span data-b="${i}" class="${BW.has(i)?'p':''}"></span>`).join('')}</div>
+  <div class="bwbar"><b id="bwn">${BW.size===49?L('bwAll'):L('bwPopped')(bwCount)}</b><span style="display:flex;gap:6px"><button class="btn o" data-a="bwsnd">${L('bwSnd')(bwSnd)}</button><button class="btn" data-a="bwnew">${L('bwFresh')}</button></span></div><p class="note">${L('bwHint')}</p>`;
+function initBubbles(){const g=$('#bw');if(!g)return;let down=false;
+  const pop=el=>{if(!el||el.dataset.b==null||el.classList.contains('p'))return;el.classList.add('p');BW.add(+el.dataset.b);bwCount++;popSound();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+    $('#bwn').textContent=BW.size===49?L('bwAll'):L('bwPopped')(bwCount)};
+  g.onpointerdown=e=>{down=true;try{g.setPointerCapture(e.pointerId)}catch(_){}pop(document.elementFromPoint(e.clientX,e.clientY))};
+  g.onpointermove=e=>{if(down)pop(document.elementFromPoint(e.clientX,e.clientY))};
+  g.onpointerup=g.onpointercancel=()=>{down=false}}
+
+/* sand garden */
+let sgTool=0;
+function initSand(){const c=$('#sg');if(!c)return;const dpr=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=w;c.width=w*dpr;c.height=h*dpr;
+  const x=c.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';
+  const tex=document.createElement('canvas');tex.width=c.width;tex.height=c.height;const tx=tex.getContext('2d'),im=tx.createImageData(tex.width,tex.height),D=im.data;
+  for(let i=0;i<D.length;i+=4){const v=(Math.random()-.5)*22,sp=Math.random()<.012?-28:0;D[i]=233+v+sp;D[i+1]=219+v+sp;D[i+2]=190+v*.8+sp;D[i+3]=255}
+  tx.putImageData(im,0,0);
+  const base=(a=1)=>{x.save();x.globalAlpha=a;x.setTransform(1,0,0,1,0,0);x.drawImage(tex,0,0);x.restore()};base();
+  const line=(pts,col,wd)=>{x.strokeStyle=col;x.lineWidth=wd;x.beginPath();x.moveTo(pts[0],pts[1]);x.lineTo(pts[2],pts[3]);x.stroke()};
+  const groove=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+    for(let k=-2;k<=2;k++){const o=k*7;line([a[0]+nx*(o+.8),a[1]+ny*(o+.8),b[0]+nx*(o+.8),b[1]+ny*(o+.8)],'rgba(130,100,60,.30)',2.6);line([a[0]+nx*(o-1.1),a[1]+ny*(o-1.1),b[0]+nx*(o-1.1),b[1]+ny*(o-1.1)],'rgba(255,252,240,.55)',1.3)}};
+  const ring=(cx,cy,r)=>{x.strokeStyle='rgba(130,100,60,.30)';x.lineWidth=2.4;x.beginPath();x.arc(cx+.6,cy+.6,r,0,7);x.stroke();x.strokeStyle='rgba(255,252,240,.55)';x.lineWidth=1.2;x.beginPath();x.arc(cx-.8,cy-.8,r,0,7);x.stroke()};
+  const stone=(cx,cy)=>{const r=13+Math.random()*9;for(let k=1;k<=3;k++)ring(cx,cy,r+3+k*7);
+    x.fillStyle='rgba(90,70,40,.22)';x.beginPath();x.ellipse(cx+3,cy+4,r,r*.78,0,0,7);x.fill();
+    const g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r*1.05);g.addColorStop(0,'#b5afa6');g.addColorStop(.55,'#7d776f');g.addColorStop(1,'#4a4642');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,r,r*.8,Math.random(),0,7);x.fill()};
+  const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  let last=null,start=null,moved=false;
+  c.onpointerdown=e=>{try{c.setPointerCapture(e.pointerId)}catch(_){}last=start=pt(e);moved=false};
+  c.onpointermove=e=>{if(!last)return;const p=pt(e);if(Math.hypot(p[0]-start[0],p[1]-start[1])>6)moved=true;if(sgTool===0&&Math.hypot(p[0]-last[0],p[1]-last[1])>=3){groove(last,p);last=p}};
+  c.onpointerup=c.onpointercancel=e=>{if(last&&!moved&&sgTool===1){const p=pt(e);stone(p[0],p[1])}last=null};
+  c._smooth=()=>{let f=0;const id=setInterval(()=>{base(.28);if(++f>=9){clearInterval(id);base()}},45)}}
+const sandBody=()=>`<canvas id="sg" aria-label="${L('sgArea')}"></canvas>
+  <div class="sgt" role="group">${L('sgTools').map((t,i)=>`<button data-a="sgt" data-v="${i}" aria-pressed="${sgTool===i}">${t}</button>`).join('')}<button data-a="sgs">${L('sgSmooth')}</button></div>
+  <p class="note">${L('sgHint')}</p><button class="btn o" data-a="open" data-v="sounds" style="margin-top:8px;padding:7px 12px;font-size:12.5px;min-height:34px">${L('sgSounds')}</button>`;
+
+/* safety plan */
+const PROS=()=>`<div class="spro"><div class="ln"><span><b>Wellness Exchange</b><small>${L('spCN')}</small></span><a href="tel:+862120599999">+86-21-2059-9999</a></div><div class="ln"><span><b>Wellness Exchange</b><small>${L('spIntl')}</small></span><a href="tel:+12124439999">+1-212-443-9999</a></div><div class="ln"><span><b>${L('cs')}</b><small>${L('cs24')}</small></span><a href="tel:+862120595500">021-2059-5500</a></div><div class="ln"><span><b>${L('shcT')}</b><small>${L('appt')}</small></span><a href="tel:+862120595353">021-2059-5353</a></div></div>`;
+function planBody(){const P=S.splan||{};
+  return `<div class="spd">${L('spDanger')} <a href="tel:120">120</a><a href="tel:+862120595500">021-2059-5500</a></div>`+
+  L('spSteps').map((s,i)=>`<div class="step"><h4><span class="n">${i+1}</span>${esc(s[0])}</h4><p>${esc(s[1])}</p>${i===4?PROS():''}<textarea rows="1" data-sp="${i}" aria-label="${esc(s[0])}" placeholder="${esc(s[2])}">${esc(P[i]||'')}</textarea></div>`).join('')+
+  `<p class="note" style="margin:2px 0 0">${L('spSaved')}</p><p class="note" style="margin:2px 0 0">${L('spShare')}</p>`}
+const planText=()=>{const P=S.splan||{};return L('spSteps').map((s,i)=>P[i]&&P[i].trim()?`${s[0]}\n${P[i].trim()}`:'').filter(Boolean).join('\n\n')};
+let spT=null;
+const relSupport=()=>`<div class="sup"><h3>${L('relSupT')}</h3><p>${L('relSupP')}</p>
+  <div class="ln"><span><b>Wellness Exchange</b><small>${L('spCN')}</small></span><a href="tel:+862120599999">+86-21-2059-9999</a></div>
+  <div class="ln"><span><b>${L('cs')}</b><small>${L('cs24')}</small></span><a href="tel:+862120595500">021-2059-5500</a></div>
+  <div class="ln"><span><b>${L('police')}</b><small>${L('mc')}</small></span><a href="tel:110">110</a></div></div>`;
+
 const wsKey=id=>'ws_'+S.lang+'_'+id;
 ['en','zh'].forEach(l=>{if(Array.isArray(S.grids['ws_'+l])){S.grids['ws_'+l+'_good']=S.grids['ws_'+l];delete S.grids['ws_'+l];save()}});
 const WSC={};
@@ -1175,7 +1321,7 @@ document.addEventListener('click',e=>{
   }
   else if(a==='tab')go(v);
   else if(a==='cat'){cat=v;go('explore')}
-  else if(a==='open'){if(v==='color')pic=null;if(v==='nights')nt=null;if(v==='yoga')ypose=null;if(v==='words')wpid=null;go('act',v)}
+  else if(a==='open'){if(v==='color')pic=null;if(v==='nights')nt=null;if(v==='yoga')ypose=null;if(v==='words')wpid=null;if(v==='match')mmid=null;go('act',v)}
   else if(a==='back')go('explore');
   else if(a==='mood'){S.moods[dkey()]=+v;save();keep=true;render();toast('tCheck')}
   else if(a==='breathe')breathe();
@@ -1217,6 +1363,15 @@ document.addEventListener('click',e=>{
   else if(a==='phclose'){const el=$('#pv');if(el)el.remove()}
   else if(a==='pic'){pic=v||null;render()}
   else if(a==='wpz'){wpid=v||null;render()}
+  else if(a==='mmt'){mmid=v||null;if(mmid)mmNew(mmid);render()}
+  else if(a==='mmagain'){mmNew(mmid);render()}
+  else if(a==='mmnext'){const i=MMT.findIndex(x=>x.id===mmid);mmid=MMT[(i+1)%MMT.length].id;mmNew(mmid);render()}
+  else if(a==='bwsnd'){bwSnd=!bwSnd;t.textContent=L('bwSnd')(bwSnd)}
+  else if(a==='bwnew'){BW=new Set();keep=true;render()}
+  else if(a==='sgt'){sgTool=+v;document.querySelectorAll('[data-a=sgt]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(a==='sgs'){const c=$('#sg');if(c&&c._smooth)c._smooth()}
+  else if(a==='spcopy'){const tx=planText();if(!tx){toast('spEmpty');return}copyText(L('splanT')+'\n\n'+tx)}
+  else if(a==='spsave'){if(!planText()){toast('spEmpty');return}save();markDone('splan');toast('tPlan')}
   else if(a==='wreset'){S.grids[wsKey(wpid)]=[];save();render()}
   else if(a==='wnext'){const i=WP.findIndex(p=>p.id===wpid),nx=WP.slice(i+1).concat(WP.slice(0,i)).find(p=>(S.grids[wsKey(p.id)]||[]).length<p[S.lang].w.length);wpid=nx?nx.id:null;render()}
   else if(a==='ccol'){ccol=v;document.querySelectorAll('.pal [data-a=ccol]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
@@ -1244,7 +1399,7 @@ document.addEventListener('click',e=>{
   else if(a==='rename'){const n=$('#nn').value.trim();if(n){S.name=n;save();$('#sh').hidden=true;keep=true;render();toast('tName')}}
   else if(a==='wipe'){if(t.dataset.sure){const lang=S.lang;S=fresh();S.lang=lang;save();PHOTOS=Array(6).fill(null);phSave();$('#sh').hidden=true;$('#onb').hidden=false;render()}else{t.dataset.sure=1;t.textContent=L('wipeSure')}}
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='snv'){sndVol=+t.value;if(SND&&AC){SND.out.gain.cancelScheduledValues(AC.currentTime);SND.out.gain.setTargetAtTime(sndVol,AC.currentTime,.1)}return}if(t.id==='cml'||t.id==='cabv'){calcSel=null;document.querySelectorAll('.dpk [aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));calcUpdate();return}if(t.tagName==='TEXTAREA'&&t.closest('.step')){t.style.height='44px';if(t.scrollHeight>t.clientHeight)t.style.height=(t.scrollHeight+3)+'px'}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='snv'){sndVol=+t.value;if(SND&&AC){SND.out.gain.cancelScheduledValues(AC.currentTime);SND.out.gain.setTargetAtTime(sndVol,AC.currentTime,.1)}return}if(t.id==='cml'||t.id==='cabv'){calcSel=null;document.querySelectorAll('.dpk [aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));calcUpdate();return}if(t.dataset&&t.dataset.sp!=null){S.splan=S.splan||{};S.splan[t.dataset.sp]=t.value;clearTimeout(spT);spT=setTimeout(save,400)}if(t.tagName==='TEXTAREA'&&t.closest('.step')){t.style.height='44px';if(t.scrollHeight>t.clientHeight)t.style.height=(t.scrollHeight+3)+'px'}});
 $('#sh').addEventListener('click',e=>{if(e.target.id==='sh')$('#sh').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sh').hidden=true;const el=$('#pv');if(el)el.remove()}});
 $('#of').addEventListener('submit',e=>{e.preventDefault();const n=$('#oname').value.trim();
